@@ -1,0 +1,14 @@
+{
+  "dataset": "NYC 311 Service Requests from 2020 to Present",
+  "provider": "NYC Open Data / 311",
+  "catalog": "https://data.cityofnewyork.us/d/erm2-nwe9",
+  "reuse_policy": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+  "query_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=date_trunc_ymd%28created_date%29+AS+day%2Ccount%28%2A%29+AS+requests&%24where=created_date+%3E%3D+%272025-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-12-01T00%3A00%3A00%27&%24group=day&%24order=day&%24limit=426",
+  "retrieved_at_utc": "2026-12-11T23:45:13.052500+00:00",
+  "http_date": "Fri, 11 Dec 2026 23:45:12 GMT",
+  "aggregation": "Count dataset rows by calendar day of created_date, NYC local time.",
+  "source_start": "2025-10-01",
+  "source_end_exclusive": "2026-12-01",
+  "days": 426,
+  "sha256": "f10708b9d9337ec4aabbb8c5b3cded10f3bbee2eb8225767688c6ea5ff91a6d0"
+}

@@ -1,0 +1,263 @@
+{
+  "protocol": {
+    "source_start": "2025-10-01",
+    "source_end_exclusive": "2026-12-01",
+    "holdout_start": "2026-10-16",
+    "holdout_end_exclusive": "2026-12-01",
+    "horizon_days": 7,
+    "reporting_lag_days": 2,
+    "history_days": [
+      56,
+      365
+    ],
+    "quantiles": [
+      0.05,
+      0.1,
+      0.5,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "checkpoint": {
+      "id": "mistralai/Timestral-5M",
+      "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+      "released": "2026-10-15"
+    },
+    "history_lags": [
+      0,
+      1,
+      6,
+      13
+    ],
+    "history_mean_days": 7,
+    "booster": {
+      "max_iter": 80,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 12,
+      "learning_rate": 0.06,
+      "random_state": 42
+    },
+    "threads": 2
+  },
+  "protocol_sha256": "9f4d145c3b9a86f9ccac9c19649ac86d9f6423a31d59cc29254fe45a1e365dd4",
+  "snapshot": {
+    "dataset": "NYC 311 Service Requests from 2020 to Present",
+    "provider": "NYC Open Data / 311",
+    "catalog": "https://data.cityofnewyork.us/d/erm2-nwe9",
+    "reuse_policy": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+    "query_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=date_trunc_ymd%28created_date%29+AS+day%2Ccount%28%2A%29+AS+requests&%24where=created_date+%3E%3D+%272025-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-12-01T00%3A00%3A00%27&%24group=day&%24order=day&%24limit=426",
+    "retrieved_at_utc": "2026-12-11T23:45:13.052500+00:00",
+    "http_date": "Fri, 11 Dec 2026 23:45:12 GMT",
+    "aggregation": "Count dataset rows by calendar day of created_date, NYC local time.",
+    "source_start": "2025-10-01",
+    "source_end_exclusive": "2026-12-01",
+    "days": 426,
+    "sha256": "f10708b9d9337ec4aabbb8c5b3cded10f3bbee2eb8225767688c6ea5ff91a6d0"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0",
+    "timestral": "1.0.0"
+  },
+  "scores": {
+    "56": {
+      "all": {
+        "Seasonal naive": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.05898230492440336,
+          "mae": 1154.4571428571428,
+          "coverage80": 0.6357142857142857,
+          "width80": 2523.9807142857144,
+          "coverage90": 0.7571428571428571,
+          "width90": 3587.4492857142827,
+          "p80_coverage": 0.75,
+          "p80_uncovered_per_day": 279.88428571428557,
+          "p80_spare_per_day": 1141.16,
+          "p80_uncovered_on_miss": 1119.537142857142
+        },
+        "Boosted quantiles": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.04345502794822077,
+          "mae": 804.8914693425653,
+          "coverage80": 0.3892857142857143,
+          "width80": 1417.2650815007455,
+          "coverage90": 0.5785714285714286,
+          "width90": 2008.5208552233933,
+          "p80_coverage": 0.5035714285714286,
+          "p80_uncovered_per_day": 253.37114435821402,
+          "p80_spare_per_day": 495.79027441686276,
+          "p80_uncovered_on_miss": 510.3879166928052
+        },
+        "Timestral 5M": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.038752948302760284,
+          "mae": 802.556902204241,
+          "coverage80": 0.6642857142857143,
+          "width80": 2397.748974609375,
+          "coverage90": 0.8142857142857143,
+          "width90": 3369.2248604910715,
+          "p80_coverage": 0.7,
+          "p80_uncovered_per_day": 181.1980743408203,
+          "p80_spare_per_day": 736.0634765625,
+          "p80_uncovered_on_miss": 603.9935913085938
+        }
+      },
+      "nonoverlapping": {
+        "Seasonal naive": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.06174093568602576,
+          "mae": 1191.6904761904761,
+          "coverage80": 0.6190476190476191,
+          "width80": 2448.8285714285716,
+          "coverage90": 0.7619047619047619,
+          "width90": 3553.935714285712,
+          "p80_coverage": 0.7619047619047619,
+          "p80_uncovered_per_day": 312.2571428571427,
+          "p80_spare_per_day": 1121.5285714285717,
+          "p80_uncovered_on_miss": 1311.4799999999993
+        },
+        "Boosted quantiles": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.04568966041038723,
+          "mae": 837.3578556259159,
+          "coverage80": 0.3333333333333333,
+          "width80": 1389.6134469351252,
+          "coverage90": 0.5714285714285714,
+          "width90": 1948.6762140070198,
+          "p80_coverage": 0.47619047619047616,
+          "p80_uncovered_per_day": 282.48530898752756,
+          "p80_spare_per_day": 503.7396686311463,
+          "p80_uncovered_on_miss": 539.2901353398254
+        },
+        "Timestral 5M": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.03727291910629356,
+          "mae": 774.5213448660714,
+          "coverage80": 0.6904761904761905,
+          "width80": 2409.3655133928573,
+          "coverage90": 0.8571428571428571,
+          "width90": 3400.0234956287204,
+          "p80_coverage": 0.6904761904761905,
+          "p80_uncovered_per_day": 175.2235565185547,
+          "p80_spare_per_day": 744.2317504882812,
+          "p80_uncovered_on_miss": 566.1068725585938
+        }
+      },
+      "origins": 40,
+      "nonoverlapping_origins": 6,
+      "unique_dates": 46
+    },
+    "365": {
+      "all": {
+        "Seasonal naive": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.05389306193955617,
+          "mae": 1140.2571428571428,
+          "coverage80": 0.7607142857142857,
+          "width80": 3767.9232142857145,
+          "coverage90": 0.9678571428571429,
+          "width90": 6089.674999999998,
+          "p80_coverage": 0.7857142857142857,
+          "p80_uncovered_per_day": 226.27071428571426,
+          "p80_spare_per_day": 1221.3064285714283,
+          "p80_uncovered_on_miss": 1055.9299999999998
+        },
+        "Boosted quantiles": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.03999195159187459,
+          "mae": 796.5204619151544,
+          "coverage80": 0.6821428571428572,
+          "width80": 2347.3381083880095,
+          "coverage90": 0.825,
+          "width90": 3320.4263425944655,
+          "p80_coverage": 0.5857142857142857,
+          "p80_uncovered_per_day": 263.79659974063344,
+          "p80_spare_per_day": 534.6011218087044,
+          "p80_uncovered_on_miss": 636.7504131670464
+        },
+        "Timestral 5M": {
+          "n": 280,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.03874359408125422,
+          "mae": 799.234636579241,
+          "coverage80": 0.8142857142857143,
+          "width80": 3031.1482421875,
+          "coverage90": 0.9571428571428572,
+          "width90": 4675.847921316964,
+          "p80_coverage": 0.7428571428571429,
+          "p80_uncovered_per_day": 158.25271606445312,
+          "p80_spare_per_day": 851.2755737304688,
+          "p80_uncovered_on_miss": 615.4273071289062
+        }
+      },
+      "nonoverlapping": {
+        "Seasonal naive": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.05652000670717577,
+          "mae": 1187.9285714285713,
+          "coverage80": 0.7857142857142857,
+          "width80": 3796.809523809524,
+          "coverage90": 0.9285714285714286,
+          "width90": 6115.52976190476,
+          "p80_coverage": 0.7619047619047619,
+          "p80_uncovered_per_day": 256.82380952380964,
+          "p80_spare_per_day": 1199.3714285714284,
+          "p80_uncovered_on_miss": 1078.6600000000003
+        },
+        "Boosted quantiles": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.039331526811244744,
+          "mae": 767.6133747823296,
+          "coverage80": 0.6428571428571429,
+          "width80": 2197.6026875309285,
+          "coverage90": 0.7857142857142857,
+          "width90": 3158.801661753253,
+          "p80_coverage": 0.5476190476190477,
+          "p80_uncovered_per_day": 265.58891271816367,
+          "p80_spare_per_day": 482.26630111840393,
+          "p80_uncovered_on_miss": 587.0912807454143
+        },
+        "Timestral 5M": {
+          "n": 42,
+          "conclusive": true,
+          "excluded": 0,
+          "wql": 0.03652091360541284,
+          "mae": 766.38720703125,
+          "coverage80": 0.8571428571428571,
+          "width80": 3098.536865234375,
+          "coverage90": 1.0,
+          "width90": 4753.785016741072,
+          "p80_coverage": 0.7619047619047619,
+          "p80_uncovered_per_day": 133.6233673095703,
+          "p80_spare_per_day": 799.1995849609375,
+          "p80_uncovered_on_miss": 561.2181396484375
+        }
+      },
+      "origins": 40,
+      "nonoverlapping_origins": 6,
+      "unique_dates": 46
+    }
+  }
+}
