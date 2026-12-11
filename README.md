@@ -8,7 +8,7 @@ This demo runs Timestral-28M on CPU, forecasts tickets, chats, and calls togethe
 
 ![Synthetic support forecast with prediction intervals and release-day p80 compared with scheduled capacity and one extra shift](reports/m1-support-release.png)
 
-All data is synthetic. This is one modeled week, **not** evidence of accuracy, calibration, or a causal release effect. The scenario assumes the release ships as planned and excludes unplanned outages. The [build spec](build-2-timestral-forecasting-spec.md) describes the rolling backtest and baseline comparisons planned for M2.
+All data is synthetic. The chart shows one modeled week, **not** evidence of accuracy, calibration, or a causal release effect. The scenario assumes the release ships as planned and excludes unplanned outages. For the evaluation across many origins, see the [backtest and CPU tradeoffs](reports/baseline.md) and [known-event ablation](reports/ablation-known-future.md).
 
 See [Milestones](MILESTONES.md) for reproducible steps, artifacts, and verification by release.
 
@@ -25,6 +25,10 @@ python -m data.generate && python -m service.forecast --track support
 The first sync downloads the locked dependencies; the first forecast downloads the pinned [Timestral-28M checkpoint](https://huggingface.co/mistralai/Timestral-28M/tree/49b26409ac87b5935539a5d8ffe7f397b720db47) (~111 MB) to the Hugging Face cache. Weights are not included. After caching, set `HF_HUB_OFFLINE=1` to run inference without network access. The forecast defaults to seven days; pass `--horizon 14 --chart reports/support-14d.png` for the longer view without overwriting the default chart.
 
 The planning percentile, handling time, productive minutes, and scheduled staffing are in [`data/config.yaml`](data/config.yaml). The example uses p80, six productive hours per shift, and dedicated queues. One ticket shift at 12 minutes per contact adds 30 tickets of modeled daily capacity. p80 is a policy input, not a universal staffing recommendation.
+
+## Reproduce the backtest
+
+After the setup above, run `python -m eval.backtest` to regenerate the reference reports. On the first run, the three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate. See the [methodology](methodology.md) for what the scores measure and what they cannot establish.
 
 ## Synthetic data
 

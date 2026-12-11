@@ -1,0 +1,5584 @@
+{
+  "metadata": {
+    "protocol": {
+      "holdout_start": "2026-06-01",
+      "context_days": 365,
+      "horizon_days": 14,
+      "stride_days": 7,
+      "report_windows": [
+        7,
+        14
+      ],
+      "moving_average_days": 28,
+      "residual_lookback_days": 365,
+      "min_residuals_per_lead": 30,
+      "min_slice_n": 30,
+      "checkpoints": {
+        "timestral-5m": {
+          "id": "mistralai/Timestral-5M",
+          "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f"
+        },
+        "timestral-28m": {
+          "id": "mistralai/Timestral-28M",
+          "revision": "49b26409ac87b5935539a5d8ffe7f397b720db47"
+        },
+        "timestral-209m": {
+          "id": "mistralai/Timestral-209M",
+          "revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+        }
+      },
+      "benchmark": {
+        "threads": 4,
+        "warmups": 2,
+        "repetitions": 5
+      },
+      "shock_start": "2026-11-16",
+      "shock_days": 7,
+      "quantile_levels": [
+        0.01,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        0.99
+      ],
+      "last_scored_date": "2026-12-27"
+    },
+    "seed": 20261027,
+    "dependencies": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "timestral": "1.0.0",
+      "huggingface-hub": "2.7.0",
+      "safetensors": "0.8.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2",
+      "python": "3.12.13",
+      "timestral_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff"
+    },
+    "checkpoints": {
+      "timestral-5m": {
+        "id": "mistralai/Timestral-5M",
+        "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f"
+      },
+      "timestral-28m": {
+        "id": "mistralai/Timestral-28M",
+        "revision": "49b26409ac87b5935539a5d8ffe7f397b720db47"
+      },
+      "timestral-209m": {
+        "id": "mistralai/Timestral-209M",
+        "revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+      }
+    },
+    "data_sha256": {
+      "support_daily.csv": "0ef9e05c70ab69c8d9e049d6d0df5e58da8bd1f878f59e34c09c5f077dcf53ad",
+      "revops_daily.csv": "d282cd314b83512678f4c1d886eea12624f5826b45f68ce5c497b6a59ac56bb9",
+      "event_calendar.csv": "461d4262984c1a7447d701fec1d6a302788aef46ae8200cd9e6955c4d0febb3e",
+      "config.yaml": "d16e599884a98440c194db122c45e891645886a562df62f09a40fda9d757fc14",
+      "protocol.yaml": "bf799c3e8ca046a829e5d72bee1a2e09b3ed67e20ef98e01454592b96d4a354d",
+      "uv.lock": "cad83fe866cd80cbedbe9df3705f6821aa2ad1c34c8422fd997bb58cd6be290c"
+    },
+    "origin_dates": [
+      "2026-05-31",
+      "2026-06-07",
+      "2026-06-14",
+      "2026-06-21",
+      "2026-06-28",
+      "2026-07-05",
+      "2026-07-12",
+      "2026-07-19",
+      "2026-07-26",
+      "2026-08-02",
+      "2026-08-09",
+      "2026-08-16",
+      "2026-08-23",
+      "2026-08-30",
+      "2026-09-06",
+      "2026-09-13",
+      "2026-09-20",
+      "2026-09-27",
+      "2026-10-04",
+      "2026-10-11",
+      "2026-10-18",
+      "2026-10-25",
+      "2026-11-01",
+      "2026-11-08",
+      "2026-11-15",
+      "2026-11-22",
+      "2026-11-29",
+      "2026-12-06",
+      "2026-12-13"
+    ]
+  },
+  "differences": [
+    {
+      "track": "support",
+      "window": "7d",
+      "slice": "all",
+      "n": 595,
+      "conclusive": true,
+      "full_wql": 0.10521806744754952,
+      "ablated_wql": 0.10599616288723218,
+      "delta_wql": 0.0007780954396826578,
+      "full_coverage90": 0.8672268907563025,
+      "ablated_coverage90": 0.8621848739495799,
+      "delta_coverage90_pp": -0.5042016806722671
+    },
+    {
+      "track": "support",
+      "window": "7d",
+      "slice": "ordinary",
+      "n": 507,
+      "conclusive": true,
+      "full_wql": 0.07150249811103768,
+      "ablated_wql": 0.0727756878268007,
+      "delta_wql": 0.0012731897157630262,
+      "full_coverage90": 0.9329388560157791,
+      "ablated_coverage90": 0.9270216962524654,
+      "delta_coverage90_pp": -0.591715976331364
+    },
+    {
+      "track": "support",
+      "window": "7d",
+      "slice": "shock",
+      "n": 21,
+      "conclusive": false,
+      "full_wql": 0.4064127840979704,
+      "ablated_wql": 0.3978127429756492,
+      "delta_wql": -0.008600041122321156,
+      "full_coverage90": 0.0,
+      "ablated_coverage90": 0.0,
+      "delta_coverage90_pp": 0.0
+    },
+    {
+      "track": "support",
+      "window": "7d",
+      "slice": "known_event",
+      "n": 70,
+      "conclusive": true,
+      "full_wql": 0.19942959455454387,
+      "ablated_wql": 0.20048356725121863,
+      "delta_wql": 0.0010539726966747598,
+      "full_coverage90": 0.6142857142857143,
+      "ablated_coverage90": 0.6142857142857143,
+      "delta_coverage90_pp": 0.0
+    },
+    {
+      "track": "support",
+      "window": "7d",
+      "slice": "known_event_week",
+      "n": 388,
+      "conclusive": true,
+      "full_wql": 0.1278664620239297,
+      "ablated_wql": 0.12883413495293947,
+      "delta_wql": 0.0009676729290097608,
+      "full_coverage90": 0.8298969072164949,
+      "ablated_coverage90": 0.8195876288659794,
+      "delta_coverage90_pp": -1.0309278350515538
+    },
+    {
+      "track": "support",
+      "window": "14d",
+      "slice": "all",
+      "n": 1190,
+      "conclusive": true,
+      "full_wql": 0.10328179830763422,
+      "ablated_wql": 0.10382656173845717,
+      "delta_wql": 0.0005447634308229504,
+      "full_coverage90": 0.8638655462184874,
+      "ablated_coverage90": 0.8613445378151261,
+      "delta_coverage90_pp": -0.25210084033613356
+    },
+    {
+      "track": "support",
+      "window": "14d",
+      "slice": "ordinary",
+      "n": 1016,
+      "conclusive": true,
+      "full_wql": 0.07038405026759902,
+      "ablated_wql": 0.07131793052907431,
+      "delta_wql": 0.0009338802614752978,
+      "full_coverage90": 0.9330708661417323,
+      "ablated_coverage90": 0.9291338582677166,
+      "delta_coverage90_pp": -0.3937007874015741
+    },
+    {
+      "track": "support",
+      "window": "14d",
+      "slice": "shock",
+      "n": 42,
+      "conclusive": true,
+      "full_wql": 0.4010732241722801,
+      "ablated_wql": 0.39397014941911834,
+      "delta_wql": -0.007103074753161742,
+      "full_coverage90": 0.0,
+      "ablated_coverage90": 0.0,
+      "delta_coverage90_pp": 0.0
+    },
+    {
+      "track": "support",
+      "window": "14d",
+      "slice": "known_event",
+      "n": 138,
+      "conclusive": true,
+      "full_wql": 0.19394457134189813,
+      "ablated_wql": 0.19499817583246107,
+      "delta_wql": 0.0010536044905629371,
+      "full_coverage90": 0.5797101449275363,
+      "ablated_coverage90": 0.5869565217391305,
+      "delta_coverage90_pp": 0.7246376811594235
+    },
+    {
+      "track": "support",
+      "window": "14d",
+      "slice": "known_event_week",
+      "n": 776,
+      "conclusive": true,
+      "full_wql": 0.12382592907668748,
+      "ablated_wql": 0.12451681489106887,
+      "delta_wql": 0.0006908858143813978,
+      "full_coverage90": 0.8234536082474226,
+      "ablated_coverage90": 0.8182989690721649,
+      "delta_coverage90_pp": -0.5154639175257714
+    },
+    {
+      "track": "revops",
+      "window": "7d",
+      "slice": "all",
+      "n": 597,
+      "conclusive": true,
+      "full_wql": 0.05466422103905368,
+      "ablated_wql": 0.055422667741480476,
+      "delta_wql": 0.0007584467024267932,
+      "full_coverage90": 0.8860971524288107,
+      "ablated_coverage90": 0.88107202680067,
+      "delta_coverage90_pp": -0.5025125628140725
+    },
+    {
+      "track": "revops",
+      "window": "7d",
+      "slice": "ordinary",
+      "n": 517,
+      "conclusive": true,
+      "full_wql": 0.04517330195177668,
+      "ablated_wql": 0.046390215682619036,
+      "delta_wql": 0.0012169137308423589,
+      "full_coverage90": 0.9129593810444874,
+      "ablated_coverage90": 0.9052224371373307,
+      "delta_coverage90_pp": -0.7736943907156624
+    },
+    {
+      "track": "revops",
+      "window": "7d",
+      "slice": "shock",
+      "n": 21,
+      "conclusive": false,
+      "full_wql": 0.16079917785973666,
+      "ablated_wql": 0.1589443203513374,
+      "delta_wql": -0.0018548575083992547,
+      "full_coverage90": 0.5714285714285714,
+      "ablated_coverage90": 0.5714285714285714,
+      "delta_coverage90_pp": 0.0
+    },
+    {
+      "track": "revops",
+      "window": "7d",
+      "slice": "known_event",
+      "n": 62,
+      "conclusive": true,
+      "full_wql": 0.07456791974018127,
+      "ablated_wql": 0.07340376166286758,
+      "delta_wql": -0.0011641580773136956,
+      "full_coverage90": 0.7580645161290323,
+      "ablated_coverage90": 0.7741935483870968,
+      "delta_coverage90_pp": 1.6129032258064502
+    },
+    {
+      "track": "revops",
+      "window": "7d",
+      "slice": "known_event_week",
+      "n": 390,
+      "conclusive": true,
+      "full_wql": 0.06431586178396152,
+      "ablated_wql": 0.0652038445470736,
+      "delta_wql": 0.0008879827631120829,
+      "full_coverage90": 0.8589743589743589,
+      "ablated_coverage90": 0.8538461538461538,
+      "delta_coverage90_pp": -0.512820512820511
+    },
+    {
+      "track": "revops",
+      "window": "14d",
+      "slice": "all",
+      "n": 1195,
+      "conclusive": true,
+      "full_wql": 0.05352198020039794,
+      "ablated_wql": 0.05426088585530523,
+      "delta_wql": 0.0007389056549072931,
+      "full_coverage90": 0.8920502092050209,
+      "ablated_coverage90": 0.8903765690376569,
+      "delta_coverage90_pp": -0.16736401673639323
+    },
+    {
+      "track": "revops",
+      "window": "14d",
+      "slice": "ordinary",
+      "n": 1036,
+      "conclusive": true,
+      "full_wql": 0.04361535816828165,
+      "ablated_wql": 0.04472565149908505,
+      "delta_wql": 0.0011102933308033969,
+      "full_coverage90": 0.916988416988417,
+      "ablated_coverage90": 0.9140926640926641,
+      "delta_coverage90_pp": -0.28957528957529455
+    },
+    {
+      "track": "revops",
+      "window": "14d",
+      "slice": "shock",
+      "n": 42,
+      "conclusive": true,
+      "full_wql": 0.156066394555261,
+      "ablated_wql": 0.15499864277775752,
+      "delta_wql": -0.001067751777503484,
+      "full_coverage90": 0.5952380952380952,
+      "ablated_coverage90": 0.5952380952380952,
+      "delta_coverage90_pp": 0.0
+    },
+    {
+      "track": "revops",
+      "window": "14d",
+      "slice": "known_event",
+      "n": 123,
+      "conclusive": true,
+      "full_wql": 0.07680032705714455,
+      "ablated_wql": 0.07598750328023114,
+      "delta_wql": -0.0008128237769134128,
+      "full_coverage90": 0.7723577235772358,
+      "ablated_coverage90": 0.7804878048780488,
+      "delta_coverage90_pp": 0.8130081300813052
+    },
+    {
+      "track": "revops",
+      "window": "14d",
+      "slice": "known_event_week",
+      "n": 780,
+      "conclusive": true,
+      "full_wql": 0.06198072836978873,
+      "ablated_wql": 0.06281990900876033,
+      "delta_wql": 0.0008391806389715997,
+      "full_coverage90": 0.8705128205128205,
+      "ablated_coverage90": 0.867948717948718,
+      "delta_coverage90_pp": -0.2564102564102555
+    }
+  ],
+  "scores": {
+    "support": {
+      "7d": {
+        "all": {
+          "timestral-28m": {
+            "track": {
+              "n": 595,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10521806744754952,
+              "mae": null,
+              "coverage80": 0.761344537815126,
+              "width80": null,
+              "coverage90": 0.8672268907563025,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.10948800132363402,
+              "mae": 68.99012150596734,
+              "coverage80": 0.7537688442211056,
+              "width80": 165.09589144452733,
+              "coverage90": 0.8391959798994975,
+              "width90": 235.2787632774468
+            },
+            "channel:chats": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09802108520634101,
+              "mae": 29.920509452819825,
+              "coverage80": 0.785,
+              "width80": 80.56123970031739,
+              "coverage90": 0.885,
+              "width90": 112.15275402069092
+            },
+            "channel:calls": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10814511581267355,
+              "mae": 17.349289407535476,
+              "coverage80": 0.7448979591836735,
+              "width80": 44.61775077119165,
+              "coverage90": 0.8775510204081632,
+              "width90": 61.72582507620052
+            },
+            "tier:free": {
+              "n": 589,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.1295513861440401,
+              "mae": null,
+              "coverage80": 0.7538200339558574,
+              "width80": null,
+              "coverage90": 0.8471986417657046,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 587,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.11648904751707807,
+              "mae": null,
+              "coverage80": 0.7632027257240205,
+              "width80": null,
+              "coverage90": 0.8534923339011925,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 588,
+              "conclusive": true,
+              "excluded": 21,
+              "wql": 0.13268871287976577,
+              "mae": null,
+              "coverage80": 0.7653061224489796,
+              "width80": null,
+              "coverage90": 0.8656462585034014,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.10948800132363402,
+              "mae": 68.99012150596734,
+              "coverage80": 0.7537688442211056,
+              "width80": 165.09589144452733,
+              "coverage90": 0.8391959798994975,
+              "width90": 235.2787632774468
+            },
+            "target:chats_total": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09802108520634101,
+              "mae": 29.920509452819825,
+              "coverage80": 0.785,
+              "width80": 80.56123970031739,
+              "coverage90": 0.885,
+              "width90": 112.15275402069092
+            },
+            "target:calls_total": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10814511581267355,
+              "mae": 17.349289407535476,
+              "coverage80": 0.7448979591836735,
+              "width80": 44.61775077119165,
+              "coverage90": 0.8775510204081632,
+              "width90": 61.72582507620052
+            },
+            "target:tickets_free": {
+              "n": 198,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.12135917255134311,
+              "mae": 26.1062029058283,
+              "coverage80": 0.7424242424242424,
+              "width80": 62.514326346040974,
+              "coverage90": 0.8232323232323232,
+              "width90": 86.72421488135753
+            },
+            "target:tickets_pro": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11001389415131127,
+              "mae": 33.77925783274125,
+              "coverage80": 0.7653061224489796,
+              "width80": 82.76530686203314,
+              "coverage90": 0.8520408163265306,
+              "width90": 114.73186854926907
+            },
+            "target:tickets_enterprise": {
+              "n": 193,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.12772942393244924,
+              "mae": 14.909252423696568,
+              "coverage80": 0.7461139896373057,
+              "width80": 38.60230784836211,
+              "coverage90": 0.844559585492228,
+              "width90": 52.29973866161287
+            },
+            "target:chats_free": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1124034316805913,
+              "mae": 11.891871265529357,
+              "coverage80": 0.7731958762886598,
+              "width80": 33.942565151096616,
+              "coverage90": 0.865979381443299,
+              "width90": 45.73518293911649
+            },
+            "target:chats_pro": {
+              "n": 197,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.10777177007481664,
+              "mae": 17.60521002832403,
+              "coverage80": 0.8020304568527918,
+              "width80": 47.194608833584084,
+              "coverage90": 0.8730964467005076,
+              "width90": 64.72839394196642
+            },
+            "target:chats_enterprise": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.14564414224160974,
+              "mae": 6.078308444662192,
+              "coverage80": 0.7525773195876289,
+              "width80": 17.0922951255877,
+              "coverage90": 0.8505154639175257,
+              "width90": 22.630573587319287
+            },
+            "target:calls_free": {
+              "n": 197,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.15489155420018588,
+              "mae": 4.5953947009168905,
+              "coverage80": 0.7461928934010152,
+              "width80": 13.161189265662644,
+              "coverage90": 0.8527918781725888,
+              "width90": 17.401373195164094
+            },
+            "target:calls_pro": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1316814783251063,
+              "mae": 8.160453049177976,
+              "coverage80": 0.7216494845360825,
+              "width80": 21.26405089663476,
+              "coverage90": 0.8350515463917526,
+              "width90": 28.717880239191743
+            },
+            "target:calls_enterprise": {
+              "n": 201,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.12469257246523834,
+              "mae": 9.128940468403831,
+              "coverage80": 0.7960199004975125,
+              "width80": 25.79422313063892,
+              "coverage90": 0.900497512437811,
+              "width90": 34.75558536206905
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 595,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10599616288723218,
+              "mae": null,
+              "coverage80": 0.7697478991596639,
+              "width80": null,
+              "coverage90": 0.8621848739495799,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.11049744285984098,
+              "mae": 69.77165199164769,
+              "coverage80": 0.7587939698492462,
+              "width80": 165.31889887670775,
+              "coverage90": 0.8241206030150754,
+              "width90": 235.11135128155425
+            },
+            "channel:chats": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09848756060508602,
+              "mae": 30.08056770324707,
+              "coverage80": 0.8,
+              "width80": 80.81698799133301,
+              "coverage90": 0.885,
+              "width90": 112.23206890106201
+            },
+            "channel:calls": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10900348519676956,
+              "mae": 17.53583985932019,
+              "coverage80": 0.75,
+              "width80": 44.24597329509501,
+              "coverage90": 0.8775510204081632,
+              "width90": 60.97376957718207
+            },
+            "tier:free": {
+              "n": 589,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.12994817280442175,
+              "mae": null,
+              "coverage80": 0.7521222410865874,
+              "width80": null,
+              "coverage90": 0.8471986417657046,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 587,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.11715653908256507,
+              "mae": null,
+              "coverage80": 0.7546848381601363,
+              "width80": null,
+              "coverage90": 0.8551959114139693,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 588,
+              "conclusive": true,
+              "excluded": 21,
+              "wql": 0.13270130397914756,
+              "mae": null,
+              "coverage80": 0.7636054421768708,
+              "width80": null,
+              "coverage90": 0.8673469387755102,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.11049744285984098,
+              "mae": 69.77165199164769,
+              "coverage80": 0.7587939698492462,
+              "width80": 165.31889887670775,
+              "coverage90": 0.8241206030150754,
+              "width90": 235.11135128155425
+            },
+            "target:chats_total": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09848756060508602,
+              "mae": 30.08056770324707,
+              "coverage80": 0.8,
+              "width80": 80.81698799133301,
+              "coverage90": 0.885,
+              "width90": 112.23206890106201
+            },
+            "target:calls_total": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10900348519676956,
+              "mae": 17.53583985932019,
+              "coverage80": 0.75,
+              "width80": 44.24597329509501,
+              "coverage90": 0.8775510204081632,
+              "width90": 60.97376957718207
+            },
+            "target:tickets_free": {
+              "n": 198,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.12191622255876096,
+              "mae": 26.258863391298235,
+              "coverage80": 0.7525252525252525,
+              "width80": 62.501798610494596,
+              "coverage90": 0.8333333333333334,
+              "width90": 86.41349859911986
+            },
+            "target:tickets_pro": {
+              "n": 196,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11096975671972575,
+              "mae": 34.00599857252471,
+              "coverage80": 0.7602040816326531,
+              "width80": 82.97473603851941,
+              "coverage90": 0.8469387755102041,
+              "width90": 114.59075289356466
+            },
+            "target:tickets_enterprise": {
+              "n": 193,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.12775923556447272,
+              "mae": 14.938356626836747,
+              "coverage80": 0.7512953367875648,
+              "width80": 38.72031315620699,
+              "coverage90": 0.8497409326424871,
+              "width90": 52.29417240557893
+            },
+            "target:chats_free": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.11286425736493966,
+              "mae": 11.990125243196783,
+              "coverage80": 0.7628865979381443,
+              "width80": 34.01326262090624,
+              "coverage90": 0.8608247422680413,
+              "width90": 45.81159161046608
+            },
+            "target:chats_pro": {
+              "n": 197,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.10832183472045206,
+              "mae": 17.69767031209723,
+              "coverage80": 0.7918781725888325,
+              "width80": 47.32031703116325,
+              "coverage90": 0.8781725888324873,
+              "width90": 64.76398427353293
+            },
+            "target:chats_enterprise": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1457618733812402,
+              "mae": 6.08799440836169,
+              "coverage80": 0.7474226804123711,
+              "width80": 16.947103431544353,
+              "coverage90": 0.8556701030927835,
+              "width90": 22.401332520947015
+            },
+            "target:calls_free": {
+              "n": 197,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.15506403848956465,
+              "mae": 4.616069977658654,
+              "coverage80": 0.7411167512690355,
+              "width80": 13.125182313967477,
+              "coverage90": 0.8477157360406091,
+              "width90": 17.313272986920353
+            },
+            "target:calls_pro": {
+              "n": 194,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.13217802580751736,
+              "mae": 8.185144670230827,
+              "coverage80": 0.711340206185567,
+              "width80": 21.11805622356454,
+              "coverage90": 0.8402061855670103,
+              "width90": 28.433878657744103
+            },
+            "target:calls_enterprise": {
+              "n": 201,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.12458280299172982,
+              "mae": 9.139446789945536,
+              "coverage80": 0.7910447761194029,
+              "width80": 25.55951099490645,
+              "coverage90": 0.8955223880597015,
+              "width90": 34.332328729961645
+            }
+          }
+        },
+        "ordinary": {
+          "timestral-28m": {
+            "track": {
+              "n": 507,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.07150249811103768,
+              "mae": null,
+              "coverage80": 0.8303747534516766,
+              "width80": null,
+              "coverage90": 0.9329388560157791,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.07186994220206448,
+              "mae": 44.398153650830366,
+              "coverage80": 0.8362573099415205,
+              "width80": 160.56366760967768,
+              "coverage90": 0.9181286549707602,
+              "width90": 229.23191440872282
+            },
+            "channel:chats": {
+              "n": 170,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.06793276935123052,
+              "mae": 21.044168853759764,
+              "coverage80": 0.8411764705882353,
+              "width80": 79.48745395436006,
+              "coverage90": 0.9470588235294117,
+              "width90": 110.85558965346392
+            },
+            "channel:calls": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.07470478277981803,
+              "mae": 12.283713834831513,
+              "coverage80": 0.8132530120481928,
+              "width80": 44.09061190593673,
+              "coverage90": 0.9337349397590361,
+              "width90": 61.08415033731116
+            },
+            "tier:free": {
+              "n": 501,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.10148641998221254,
+              "mae": null,
+              "coverage80": 0.8163672654690619,
+              "width80": null,
+              "coverage90": 0.908183632734531,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 499,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.08536719625830275,
+              "mae": null,
+              "coverage80": 0.8356713426853707,
+              "width80": null,
+              "coverage90": 0.9158316633266533,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 498,
+              "conclusive": true,
+              "excluded": 21,
+              "wql": 0.10603031165945809,
+              "mae": null,
+              "coverage80": 0.8192771084337349,
+              "width80": null,
+              "coverage90": 0.9176706827309237,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.07186994220206448,
+              "mae": 44.398153650830366,
+              "coverage80": 0.8362573099415205,
+              "width80": 160.56366760967768,
+              "coverage90": 0.9181286549707602,
+              "width90": 229.23191440872282
+            },
+            "target:chats_total": {
+              "n": 170,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.06793276935123052,
+              "mae": 21.044168853759764,
+              "coverage80": 0.8411764705882353,
+              "width80": 79.48745395436006,
+              "coverage90": 0.9470588235294117,
+              "width90": 110.85558965346392
+            },
+            "target:calls_total": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.07470478277981803,
+              "mae": 12.283713834831513,
+              "coverage80": 0.8132530120481928,
+              "width80": 44.09061190593673,
+              "coverage90": 0.9337349397590361,
+              "width90": 61.08415033731116
+            },
+            "target:tickets_free": {
+              "n": 168,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.08344111067118087,
+              "mae": 17.63443610781715,
+              "coverage80": 0.8333333333333334,
+              "width80": 61.10230314163935,
+              "coverage90": 0.8928571428571429,
+              "width90": 84.90773854936872
+            },
+            "target:tickets_pro": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.07420242854297796,
+              "mae": 22.446379290369457,
+              "coverage80": 0.8562874251497006,
+              "width80": 80.84095206803191,
+              "coverage90": 0.9281437125748503,
+              "width90": 112.14183250016082
+            },
+            "target:tickets_enterprise": {
+              "n": 163,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.0949434614040285,
+              "mae": 10.797193258086596,
+              "coverage80": 0.8282208588957055,
+              "width80": 37.77855719817928,
+              "coverage90": 0.9079754601226994,
+              "width90": 51.23084679117964
+            },
+            "target:chats_free": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.08758856054970511,
+              "mae": 9.201816650758307,
+              "coverage80": 0.8313253012048193,
+              "width80": 33.63417085394802,
+              "coverage90": 0.9337349397590361,
+              "width90": 45.391847058951136
+            },
+            "target:chats_pro": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.07869261423564276,
+              "mae": 12.945808821809505,
+              "coverage80": 0.8682634730538922,
+              "width80": 46.6024136800252,
+              "coverage90": 0.9341317365269461,
+              "width90": 63.9952782956426
+            },
+            "target:chats_enterprise": {
+              "n": 164,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1283072936069097,
+              "mae": 5.302602215511043,
+              "coverage80": 0.7804878048780488,
+              "width80": 16.91023259046601,
+              "coverage90": 0.8841463414634146,
+              "width90": 22.409028855765737
+            },
+            "target:calls_free": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.13342958872575167,
+              "mae": 3.8976054905417437,
+              "coverage80": 0.7844311377245509,
+              "width80": 13.029081967062579,
+              "coverage90": 0.8982035928143712,
+              "width90": 17.23839714141663
+            },
+            "target:calls_pro": {
+              "n": 165,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.10320654599628751,
+              "mae": 6.361630202784683,
+              "coverage80": 0.7818181818181819,
+              "width80": 20.99991227352258,
+              "coverage90": 0.8848484848484849,
+              "width90": 28.39317513668176
+            },
+            "target:calls_enterprise": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.09484017996743609,
+              "mae": 7.06354578475506,
+              "coverage80": 0.847953216374269,
+              "width80": 25.659319626657588,
+              "coverage90": 0.9590643274853801,
+              "width90": 34.587670532583495
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 507,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.0727756878268007,
+              "mae": null,
+              "coverage80": 0.8422090729783037,
+              "width80": null,
+              "coverage90": 0.9270216962524654,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.07323658966541272,
+              "mae": 45.25005657352202,
+              "coverage80": 0.847953216374269,
+              "width80": 161.12684051335208,
+              "coverage90": 0.9005847953216374,
+              "width90": 229.47921503078172
+            },
+            "channel:chats": {
+              "n": 170,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.06891653234218084,
+              "mae": 21.263203968721278,
+              "coverage80": 0.8588235294117647,
+              "width80": 79.88495999504538,
+              "coverage90": 0.9470588235294117,
+              "width90": 111.09808874691234
+            },
+            "channel:calls": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.07617394147280852,
+              "mae": 12.533965604851044,
+              "coverage80": 0.8192771084337349,
+              "width80": 43.759084448756944,
+              "coverage90": 0.9337349397590361,
+              "width90": 60.38300249949995
+            },
+            "tier:free": {
+              "n": 501,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.10240693164726726,
+              "mae": null,
+              "coverage80": 0.8143712574850299,
+              "width80": null,
+              "coverage90": 0.908183632734531,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 499,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.08650802030852077,
+              "mae": null,
+              "coverage80": 0.8296593186372746,
+              "width80": null,
+              "coverage90": 0.9178356713426854,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 498,
+              "conclusive": true,
+              "excluded": 21,
+              "wql": 0.10644560727016078,
+              "mae": null,
+              "coverage80": 0.8152610441767069,
+              "width80": null,
+              "coverage90": 0.9216867469879518,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.07323658966541272,
+              "mae": 45.25005657352202,
+              "coverage80": 0.847953216374269,
+              "width80": 161.12684051335208,
+              "coverage90": 0.9005847953216374,
+              "width90": 229.47921503078172
+            },
+            "target:chats_total": {
+              "n": 170,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.06891653234218084,
+              "mae": 21.263203968721278,
+              "coverage80": 0.8588235294117647,
+              "width80": 79.88495999504538,
+              "coverage90": 0.9470588235294117,
+              "width90": 111.09808874691234
+            },
+            "target:calls_total": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.07617394147280852,
+              "mae": 12.533965604851044,
+              "coverage80": 0.8192771084337349,
+              "width80": 43.759084448756944,
+              "coverage90": 0.9337349397590361,
+              "width90": 60.38300249949995
+            },
+            "target:tickets_free": {
+              "n": 168,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.08472947226530661,
+              "mae": 17.87091536748977,
+              "coverage80": 0.8392857142857143,
+              "width80": 61.193895975748696,
+              "coverage90": 0.9047619047619048,
+              "width90": 84.73002903802055
+            },
+            "target:tickets_pro": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.07545059532098361,
+              "mae": 22.722032467048326,
+              "coverage80": 0.8502994011976048,
+              "width80": 81.19806429012093,
+              "coverage90": 0.9221556886227545,
+              "width90": 112.18768424759368
+            },
+            "target:tickets_enterprise": {
+              "n": 163,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.09520307128942766,
+              "mae": 10.838855626392949,
+              "coverage80": 0.8282208588957055,
+              "width80": 38.01673467905243,
+              "coverage90": 0.9202453987730062,
+              "width90": 51.386418196321266
+            },
+            "target:chats_free": {
+              "n": 166,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.08861686407401889,
+              "mae": 9.333660838115646,
+              "coverage80": 0.8192771084337349,
+              "width80": 33.73431233325636,
+              "coverage90": 0.927710843373494,
+              "width90": 45.50160388486931
+            },
+            "target:chats_pro": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.08005013820602623,
+              "mae": 13.108013884036128,
+              "coverage80": 0.8562874251497006,
+              "width80": 46.762896783337624,
+              "coverage90": 0.9401197604790419,
+              "width90": 64.05830812739755
+            },
+            "target:chats_enterprise": {
+              "n": 164,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1286496322625816,
+              "mae": 5.323209029872243,
+              "coverage80": 0.774390243902439,
+              "width80": 16.769883301199936,
+              "coverage90": 0.8902439024390244,
+              "width90": 22.187622488998784
+            },
+            "target:calls_free": {
+              "n": 167,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.1338744586024763,
+              "mae": 3.9244292367718177,
+              "coverage80": 0.7844311377245509,
+              "width80": 13.007924345439065,
+              "coverage90": 0.8922155688622755,
+              "width90": 17.169812208164238
+            },
+            "target:calls_pro": {
+              "n": 165,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.10402332739855247,
+              "mae": 6.400253503972833,
+              "coverage80": 0.7818181818181819,
+              "width80": 20.873339942007355,
+              "coverage90": 0.8909090909090909,
+              "width90": 28.14021333058675
+            },
+            "target:calls_enterprise": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.09548411825847307,
+              "mae": 7.115381720470406,
+              "coverage80": 0.8421052631578947,
+              "width80": 25.452166719046254,
+              "coverage90": 0.9532163742690059,
+              "width90": 34.20210305152581
+            }
+          }
+        },
+        "shock": {
+          "timestral-28m": {
+            "track": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4064127840979704,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.419576746744128,
+              "mae": 405.397218976702,
+              "coverage80": 0.0,
+              "width80": 135.4562726702009,
+              "coverage90": 0.0,
+              "width90": 195.14126804896765
+            },
+            "channel:chats": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3921299140806413,
+              "mae": 175.03216988699776,
+              "coverage80": 0.0,
+              "width80": 68.12742505754743,
+              "coverage90": 0.0,
+              "width90": 94.47788456508091
+            },
+            "channel:calls": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4075316914691419,
+              "mae": 96.30980900355748,
+              "coverage80": 0.0,
+              "width80": 40.66822052001953,
+              "coverage90": 0.0,
+              "width90": 55.0652220589774
+            },
+            "tier:free": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.39751353405474016,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.09523809523809523,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3913846971574559,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3895327431071624,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.047619047619047616,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.419576746744128,
+              "mae": 405.397218976702,
+              "coverage80": 0.0,
+              "width80": 135.4562726702009,
+              "coverage90": 0.0,
+              "width90": 195.14126804896765
+            },
+            "target:chats_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3921299140806413,
+              "mae": 175.03216988699776,
+              "coverage80": 0.0,
+              "width80": 68.12742505754743,
+              "coverage90": 0.0,
+              "width90": 94.47788456508091
+            },
+            "target:calls_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4075316914691419,
+              "mae": 96.30980900355748,
+              "coverage80": 0.0,
+              "width80": 40.66822052001953,
+              "coverage90": 0.0,
+              "width90": 55.0652220589774
+            },
+            "target:tickets_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4336853858506797,
+              "mae": 146.5919908796038,
+              "coverage80": 0.0,
+              "width80": 53.29368700299944,
+              "coverage90": 0.0,
+              "width90": 74.38322448730469
+            },
+            "target:tickets_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4155015152714905,
+              "mae": 193.31705801827567,
+              "coverage80": 0.0,
+              "width80": 70.98178536551339,
+              "coverage90": 0.0,
+              "width90": 101.2198726109096
+            },
+            "target:tickets_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.39057280241060033,
+              "mae": 68.49914169311523,
+              "coverage80": 0.0,
+              "width80": 36.088623591831755,
+              "coverage90": 0.0,
+              "width90": 48.96050861903599
+            },
+            "target:chats_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3832681540189762,
+              "mae": 59.80079596383231,
+              "coverage80": 0.0,
+              "width80": 31.793933868408203,
+              "coverage90": 0.0,
+              "width90": 42.10547910417829
+            },
+            "target:chats_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38729928351781867,
+              "mae": 92.58203179495675,
+              "coverage80": 0.0,
+              "width80": 42.036355699811665,
+              "coverage90": 0.0,
+              "width90": 57.55956268310547
+            },
+            "target:chats_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.36863194065473903,
+              "mae": 23.361725670950754,
+              "coverage80": 0.14285714285714285,
+              "width80": 16.427023070199148,
+              "coverage90": 0.14285714285714285,
+              "width90": 21.579720497131348
+            },
+            "target:calls_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3755870622945645,
+              "mae": 16.810012817382812,
+              "coverage80": 0.14285714285714285,
+              "width80": 12.85562528882708,
+              "coverage90": 0.2857142857142857,
+              "width90": 16.781839847564697
+            },
+            "target:calls_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.37135329268305856,
+              "mae": 34.62129756382534,
+              "coverage80": 0.0,
+              "width80": 20.794958932059153,
+              "coverage90": 0.0,
+              "width90": 27.69451141357422
+            },
+            "target:calls_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.40939348625614774,
+              "mae": 44.71105684552874,
+              "coverage80": 0.0,
+              "width80": 22.621547154017858,
+              "coverage90": 0.0,
+              "width90": 30.25918061392648
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3978127429756492,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.41078014093720633,
+              "mae": 401.27274431501115,
+              "coverage80": 0.0,
+              "width80": 143.61070469447546,
+              "coverage90": 0.0,
+              "width90": 206.33740234375
+            },
+            "channel:chats": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38302845650244893,
+              "mae": 173.09347534179688,
+              "coverage80": 0.0,
+              "width80": 70.27353995186942,
+              "coverage90": 0.0,
+              "width90": 98.23233250209263
+            },
+            "channel:calls": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3996296314872924,
+              "mae": 95.4747543334961,
+              "coverage80": 0.0,
+              "width80": 42.2998172215053,
+              "coverage90": 0.0,
+              "width90": 57.325290134974885
+            },
+            "tier:free": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3913841484905937,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.09523809523809523,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38387580591435705,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3821150422600554,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.047619047619047616,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.41078014093720633,
+              "mae": 401.27274431501115,
+              "coverage80": 0.0,
+              "width80": 143.61070469447546,
+              "coverage90": 0.0,
+              "width90": 206.33740234375
+            },
+            "target:chats_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38302845650244893,
+              "mae": 173.09347534179688,
+              "coverage80": 0.0,
+              "width80": 70.27353995186942,
+              "coverage90": 0.0,
+              "width90": 98.23233250209263
+            },
+            "target:calls_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3996296314872924,
+              "mae": 95.4747543334961,
+              "coverage80": 0.0,
+              "width80": 42.2998172215053,
+              "coverage90": 0.0,
+              "width90": 57.325290134974885
+            },
+            "target:tickets_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.42340745899903476,
+              "mae": 144.8403832571847,
+              "coverage80": 0.0,
+              "width80": 56.38958304268973,
+              "coverage90": 0.0,
+              "width90": 78.53782326834542
+            },
+            "target:tickets_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.40859931642940317,
+              "mae": 190.96024867466517,
+              "coverage80": 0.0,
+              "width80": 75.23047528948102,
+              "coverage90": 0.0,
+              "width90": 106.52487182617188
+            },
+            "target:tickets_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38202409522263026,
+              "mae": 67.6539421081543,
+              "coverage80": 0.0,
+              "width80": 37.19441223144531,
+              "coverage90": 0.0,
+              "width90": 50.40709468296596
+            },
+            "target:chats_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3775394786041081,
+              "mae": 59.46809550694057,
+              "coverage80": 0.0,
+              "width80": 32.84305354527065,
+              "coverage90": 0.0,
+              "width90": 43.486994062151226
+            },
+            "target:chats_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3761978661308585,
+              "mae": 91.36804635184151,
+              "coverage80": 0.0,
+              "width80": 43.80245099748884,
+              "coverage90": 0.0,
+              "width90": 60.36398914882115
+            },
+            "target:chats_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.36506859638589995,
+              "mae": 23.2008478982108,
+              "coverage80": 0.14285714285714285,
+              "width80": 16.50516155787877,
+              "coverage90": 0.14285714285714285,
+              "width90": 21.67311191558838
+            },
+            "target:calls_free": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3732055078686382,
+              "mae": 16.741516385759628,
+              "coverage80": 0.14285714285714285,
+              "width80": 13.019946234566826,
+              "coverage90": 0.2857142857142857,
+              "width90": 16.969028064182826
+            },
+            "target:calls_pro": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.36683023518280955,
+              "mae": 34.3674133845738,
+              "coverage80": 0.0,
+              "width80": 21.22451482500349,
+              "coverage90": 0.0,
+              "width90": 28.186361857822963
+            },
+            "target:calls_enterprise": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.39925243517163594,
+              "mae": 44.171656472342356,
+              "coverage80": 0.0,
+              "width80": 23.388767787388392,
+              "coverage90": 0.0,
+              "width90": 31.298876081194198
+            }
+          }
+        },
+        "known_event": {
+          "timestral-28m": {
+            "track": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.19942959455454387,
+              "mae": null,
+              "coverage80": 0.45714285714285713,
+              "width80": null,
+              "coverage90": 0.6142857142857143,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.23008303239023667,
+              "mae": 183.13899924538353,
+              "coverage80": 0.3181818181818182,
+              "width80": 211.996638211337,
+              "coverage90": 0.45454545454545453,
+              "width90": 297.8300344293768
+            },
+            "channel:chats": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.1738075223113213,
+              "mae": 59.31878217061361,
+              "coverage80": 0.5833333333333334,
+              "width80": 92.36593341827393,
+              "coverage90": 0.6666666666666666,
+              "width90": 127.09838549296062
+            },
+            "channel:calls": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.19439822896207365,
+              "mae": 34.14915498097738,
+              "coverage80": 0.4583333333333333,
+              "width80": 49.639736811319985,
+              "coverage90": 0.7083333333333334,
+              "width90": 68.33952871958415
+            },
+            "tier:free": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.19812775873892752,
+              "mae": null,
+              "coverage80": 0.4857142857142857,
+              "width80": null,
+              "coverage90": 0.6,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.20256506105643493,
+              "mae": null,
+              "coverage80": 0.44285714285714284,
+              "width80": null,
+              "coverage90": 0.6285714285714286,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 72,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.19663250139896857,
+              "mae": null,
+              "coverage80": 0.5694444444444444,
+              "width80": null,
+              "coverage90": 0.7083333333333334,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.23008303239023667,
+              "mae": 183.13899924538353,
+              "coverage80": 0.3181818181818182,
+              "width80": 211.996638211337,
+              "coverage90": 0.45454545454545453,
+              "width90": 297.8300344293768
+            },
+            "target:chats_total": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.1738075223113213,
+              "mae": 59.31878217061361,
+              "coverage80": 0.5833333333333334,
+              "width80": 92.36593341827393,
+              "coverage90": 0.6666666666666666,
+              "width90": 127.09838549296062
+            },
+            "target:calls_total": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.19439822896207365,
+              "mae": 34.14915498097738,
+              "coverage80": 0.4583333333333333,
+              "width80": 49.639736811319985,
+              "coverage90": 0.7083333333333334,
+              "width90": 68.33952871958415
+            },
+            "target:tickets_free": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.22966462858898945,
+              "mae": 60.69153436024984,
+              "coverage80": 0.2916666666666667,
+              "width80": 75.80476411183675,
+              "coverage90": 0.5416666666666666,
+              "width90": 103.93011665344238
+            },
+            "target:tickets_pro": {
+              "n": 23,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.2122345737291088,
+              "mae": 79.6503216287364,
+              "coverage80": 0.30434782608695654,
+              "width80": 101.3597873190175,
+              "coverage90": 0.5217391304347826,
+              "width90": 139.0111906632133
+            },
+            "target:tickets_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.22693368726705643,
+              "mae": 32.57660102844238,
+              "coverage80": 0.375,
+              "width80": 45.40997934341431,
+              "coverage90": 0.625,
+              "width90": 61.118915716807045
+            },
+            "target:chats_free": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.1638638295291886,
+              "mae": 20.160303115844727,
+              "coverage80": 0.5454545454545454,
+              "width80": 37.203700672496446,
+              "coverage90": 0.5909090909090909,
+              "width90": 49.73525940288197
+            },
+            "target:chats_pro": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.18070783059202497,
+              "mae": 33.01420879364014,
+              "coverage80": 0.5416666666666666,
+              "width80": 53.05457894007365,
+              "coverage90": 0.6666666666666666,
+              "width90": 72.17462873458862
+            },
+            "target:chats_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.1607846048264747,
+              "mae": 7.17565639813741,
+              "coverage80": 0.7083333333333334,
+              "width80": 18.624578674634297,
+              "coverage90": 0.7916666666666666,
+              "width90": 24.55519688129425
+            },
+            "target:calls_free": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.20085481809860448,
+              "mae": 6.61901060740153,
+              "coverage80": 0.625,
+              "width80": 14.264893591403961,
+              "coverage90": 0.6666666666666666,
+              "width90": 18.82567689816157
+            },
+            "target:calls_pro": {
+              "n": 23,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.21475277884817104,
+              "mae": 14.56763159710428,
+              "coverage80": 0.4782608695652174,
+              "width80": 23.441250510837722,
+              "coverage90": 0.6956521739130435,
+              "width90": 31.519189668738324
+            },
+            "target:calls_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.2021792121033746,
+              "mae": 15.81986379623413,
+              "coverage80": 0.625,
+              "width80": 27.688172101974487,
+              "coverage90": 0.7083333333333334,
+              "width90": 37.25396370887756
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.20048356725121863,
+              "mae": null,
+              "coverage80": 0.44285714285714284,
+              "width80": null,
+              "coverage90": 0.6142857142857143,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.23204542991247434,
+              "mae": 184.5268651788885,
+              "coverage80": 0.2727272727272727,
+              "width80": 207.83475425026634,
+              "coverage90": 0.45454545454545453,
+              "width90": 291.9139210094105
+            },
+            "channel:chats": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.17447643089208104,
+              "mae": 59.54059346516927,
+              "coverage80": 0.5833333333333334,
+              "width80": 91.20143032073975,
+              "coverage90": 0.6666666666666666,
+              "width90": 125.16943232218425
+            },
+            "channel:calls": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.19492884094910054,
+              "mae": 34.14615853627523,
+              "coverage80": 0.4583333333333333,
+              "width80": 48.481264432271324,
+              "coverage90": 0.7083333333333334,
+              "width90": 66.47749217351277
+            },
+            "tier:free": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.19748763080520096,
+              "mae": null,
+              "coverage80": 0.4857142857142857,
+              "width80": null,
+              "coverage90": 0.6,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 70,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.20321251202042256,
+              "mae": null,
+              "coverage80": 0.4142857142857143,
+              "width80": null,
+              "coverage90": 0.6285714285714286,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 72,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.19694060569484426,
+              "mae": null,
+              "coverage80": 0.5833333333333334,
+              "width80": null,
+              "coverage90": 0.6944444444444444,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.23204542991247434,
+              "mae": 184.5268651788885,
+              "coverage80": 0.2727272727272727,
+              "width80": 207.83475425026634,
+              "coverage90": 0.45454545454545453,
+              "width90": 291.9139210094105
+            },
+            "target:chats_total": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.17447643089208104,
+              "mae": 59.54059346516927,
+              "coverage80": 0.5833333333333334,
+              "width80": 91.20143032073975,
+              "coverage90": 0.6666666666666666,
+              "width90": 125.16943232218425
+            },
+            "target:calls_total": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.19492884094910054,
+              "mae": 34.14615853627523,
+              "coverage80": 0.4583333333333333,
+              "width80": 48.481264432271324,
+              "coverage90": 0.7083333333333334,
+              "width90": 66.47749217351277
+            },
+            "target:tickets_free": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.22950294316705588,
+              "mae": 60.63420613606771,
+              "coverage80": 0.3333333333333333,
+              "width80": 74.40233103434245,
+              "coverage90": 0.5416666666666666,
+              "width90": 101.72545337677002
+            },
+            "target:tickets_pro": {
+              "n": 23,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.2135884468826243,
+              "mae": 80.02711619501528,
+              "coverage80": 0.30434782608695654,
+              "width80": 99.65969251549762,
+              "coverage90": 0.5217391304347826,
+              "width90": 136.37711068858272
+            },
+            "target:tickets_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.2285904231074533,
+              "mae": 32.72385104497274,
+              "coverage80": 0.4166666666666667,
+              "width80": 44.440941174825035,
+              "coverage90": 0.5833333333333334,
+              "width90": 59.6203826268514
+            },
+            "target:chats_free": {
+              "n": 22,
+              "conclusive": false,
+              "excluded": 2,
+              "wql": 0.16304466371041304,
+              "mae": 20.103586370294746,
+              "coverage80": 0.5454545454545454,
+              "width80": 36.764678261496805,
+              "coverage90": 0.5909090909090909,
+              "width90": 49.182019753889605
+            },
+            "target:chats_pro": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.18073914635485797,
+              "mae": 32.93146228790283,
+              "coverage80": 0.5416666666666666,
+              "width80": 52.5459680557251,
+              "coverage90": 0.6666666666666666,
+              "width90": 71.33829148610432
+            },
+            "target:chats_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.1608507624079556,
+              "mae": 7.147210756937663,
+              "coverage80": 0.7083333333333334,
+              "width80": 18.38758186499278,
+              "coverage90": 0.7916666666666666,
+              "width90": 24.18811531861623
+            },
+            "target:calls_free": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.199915285538134,
+              "mae": 6.610798517862956,
+              "coverage80": 0.5833333333333334,
+              "width80": 14.070832133293152,
+              "coverage90": 0.6666666666666666,
+              "width90": 18.524960617224377
+            },
+            "target:calls_pro": {
+              "n": 23,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.2153099428237854,
+              "mae": 14.567266713018002,
+              "coverage80": 0.391304347826087,
+              "width80": 23.000344483748727,
+              "coverage90": 0.6956521739130435,
+              "width90": 30.802621924358867
+            },
+            "target:calls_enterprise": {
+              "n": 24,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.20138063156912384,
+              "mae": 15.674341678619385,
+              "coverage80": 0.625,
+              "width80": 26.998204390207928,
+              "coverage90": 0.7083333333333334,
+              "width90": 36.19014596939087
+            }
+          }
+        },
+        "known_event_week": {
+          "timestral-28m": {
+            "track": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.1278664620239297,
+              "mae": null,
+              "coverage80": 0.7139175257731959,
+              "width80": null,
+              "coverage90": 0.8298969072164949,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.13594483908112331,
+              "mae": 87.52665663499099,
+              "coverage80": 0.6846153846153846,
+              "width80": 173.86796194223257,
+              "coverage90": 0.7769230769230769,
+              "width90": 247.81351048396184
+            },
+            "channel:chats": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.11771875862591584,
+              "mae": 36.344580841064456,
+              "coverage80": 0.7461538461538462,
+              "width80": 84.33614325890174,
+              "coverage90": 0.8692307692307693,
+              "width90": 117.0017829308143
+            },
+            "channel:calls": {
+              "n": 128,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.12993578836474995,
+              "mae": 20.55385422706604,
+              "coverage80": 0.7109375,
+              "width80": 46.3593365252018,
+              "coverage90": 0.84375,
+              "width90": 64.33065384626389
+            },
+            "tier:free": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.14802652510050276,
+              "mae": null,
+              "coverage80": 0.6932989690721649,
+              "width80": null,
+              "coverage90": 0.8067010309278351,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 389,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.13659144284690464,
+              "mae": null,
+              "coverage80": 0.7146529562982005,
+              "width80": null,
+              "coverage90": 0.8149100257069408,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 386,
+              "conclusive": true,
+              "excluded": 13,
+              "wql": 0.15283299235373402,
+              "mae": null,
+              "coverage80": 0.7305699481865285,
+              "width80": null,
+              "coverage90": 0.8264248704663213,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.13594483908112331,
+              "mae": 87.52665663499099,
+              "coverage80": 0.6846153846153846,
+              "width80": 173.86796194223257,
+              "coverage90": 0.7769230769230769,
+              "width90": 247.81351048396184
+            },
+            "target:chats_total": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.11771875862591584,
+              "mae": 36.344580841064456,
+              "coverage80": 0.7461538461538462,
+              "width80": 84.33614325890174,
+              "coverage90": 0.8692307692307693,
+              "width90": 117.0017829308143
+            },
+            "target:calls_total": {
+              "n": 128,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.12993578836474995,
+              "mae": 20.55385422706604,
+              "coverage80": 0.7109375,
+              "width80": 46.3593365252018,
+              "coverage90": 0.84375,
+              "width90": 64.33065384626389
+            },
+            "target:tickets_free": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.15132146726865783,
+              "mae": 33.17219431950496,
+              "coverage80": 0.6384615384615384,
+              "width80": 65.41610336303711,
+              "coverage90": 0.7461538461538462,
+              "width90": 90.74933254535381
+            },
+            "target:tickets_pro": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.1333128388983178,
+              "mae": 41.80725458426069,
+              "coverage80": 0.689922480620155,
+              "width80": 87.23041907022166,
+              "coverage90": 0.8062015503875969,
+              "width90": 121.08878515672313
+            },
+            "target:tickets_enterprise": {
+              "n": 127,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.14799312342019205,
+              "mae": 17.439948825385628,
+              "coverage80": 0.7007874015748031,
+              "width80": 39.87167676790493,
+              "coverage90": 0.8031496062992126,
+              "width90": 54.15910923574853
+            },
+            "target:chats_free": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.12658147706198306,
+              "mae": 13.664944523064666,
+              "coverage80": 0.7286821705426356,
+              "width80": 34.787942161855774,
+              "coverage90": 0.8372093023255814,
+              "width90": 46.84680576472319
+            },
+            "target:chats_pro": {
+              "n": 131,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.12607103465691014,
+              "mae": 20.656842734067496,
+              "coverage80": 0.7709923664122137,
+              "width80": 49.231419570573415,
+              "coverage90": 0.8396946564885496,
+              "width90": 67.36034061344526
+            },
+            "target:chats_enterprise": {
+              "n": 127,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.16897844984463323,
+              "mae": 7.020265812010277,
+              "coverage80": 0.7007874015748031,
+              "width80": 17.482486154150774,
+              "coverage90": 0.8031496062992126,
+              "width90": 23.17370702338031
+            },
+            "target:calls_free": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.16617663097086743,
+              "mae": 4.915357508400614,
+              "coverage80": 0.7131782945736435,
+              "width80": 13.498006731964821,
+              "coverage90": 0.8372093023255814,
+              "width90": 17.863198457762252
+            },
+            "target:calls_pro": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.15039045498548595,
+              "mae": 9.226541445236798,
+              "coverage80": 0.6821705426356589,
+              "width80": 21.866018857142723,
+              "coverage90": 0.7984496124031008,
+              "width90": 29.586791548618052
+            },
+            "target:calls_enterprise": {
+              "n": 132,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.14152740379637677,
+              "mae": 10.261181571266867,
+              "coverage80": 0.7878787878787878,
+              "width80": 26.574416492924545,
+              "coverage90": 0.8712121212121212,
+              "width90": 35.89780301758737
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.12883413495293947,
+              "mae": null,
+              "coverage80": 0.7216494845360825,
+              "width80": null,
+              "coverage90": 0.8195876288659794,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.13707783035906124,
+              "mae": 88.48384798490085,
+              "coverage80": 0.6923076923076923,
+              "width80": 170.84671654334434,
+              "coverage90": 0.7538461538461538,
+              "width90": 242.8576867910532
+            },
+            "channel:chats": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.11833506566395559,
+              "mae": 36.586017139141376,
+              "coverage80": 0.7615384615384615,
+              "width80": 83.524330667349,
+              "coverage90": 0.8615384615384616,
+              "width90": 115.65188639714168
+            },
+            "channel:calls": {
+              "n": 128,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.13108950883580162,
+              "mae": 20.785220503807068,
+              "coverage80": 0.7109375,
+              "width80": 45.49492171406746,
+              "coverage90": 0.84375,
+              "width90": 62.81752288341522
+            },
+            "tier:free": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.14845966665572533,
+              "mae": null,
+              "coverage80": 0.6881443298969072,
+              "width80": null,
+              "coverage90": 0.8092783505154639,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 389,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.1373795478826977,
+              "mae": null,
+              "coverage80": 0.7017994858611826,
+              "width80": null,
+              "coverage90": 0.8174807197943444,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 386,
+              "conclusive": true,
+              "excluded": 13,
+              "wql": 0.15283006898792645,
+              "mae": null,
+              "coverage80": 0.7202072538860104,
+              "width80": null,
+              "coverage90": 0.8238341968911918,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.13707783035906124,
+              "mae": 88.48384798490085,
+              "coverage80": 0.6923076923076923,
+              "width80": 170.84671654334434,
+              "coverage90": 0.7538461538461538,
+              "width90": 242.8576867910532
+            },
+            "target:chats_total": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.11833506566395559,
+              "mae": 36.586017139141376,
+              "coverage80": 0.7615384615384615,
+              "width80": 83.524330667349,
+              "coverage90": 0.8615384615384616,
+              "width90": 115.65188639714168
+            },
+            "target:calls_total": {
+              "n": 128,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.13108950883580162,
+              "mae": 20.785220503807068,
+              "coverage80": 0.7109375,
+              "width80": 45.49492171406746,
+              "coverage90": 0.84375,
+              "width90": 62.81752288341522
+            },
+            "target:tickets_free": {
+              "n": 130,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.15201806645178315,
+              "mae": 33.371027139516976,
+              "coverage80": 0.6538461538461539,
+              "width80": 64.41197867760292,
+              "coverage90": 0.7615384615384615,
+              "width90": 88.96026728703426
+            },
+            "target:tickets_pro": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.13442379720979136,
+              "mae": 42.12024085466252,
+              "coverage80": 0.6821705426356589,
+              "width80": 86.00312692804854,
+              "coverage90": 0.7984496124031008,
+              "width90": 118.96035240232483
+            },
+            "target:tickets_enterprise": {
+              "n": 127,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.14799752289154036,
+              "mae": 17.46136057095265,
+              "coverage80": 0.7007874015748031,
+              "width80": 39.47890154020054,
+              "coverage90": 0.8031496062992126,
+              "width90": 53.399793069193684
+            },
+            "target:chats_free": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.12706989344485584,
+              "mae": 13.79104389515958,
+              "coverage80": 0.7131782945736435,
+              "width80": 34.53860478068507,
+              "coverage90": 0.8372093023255814,
+              "width90": 46.47853268763816
+            },
+            "target:chats_pro": {
+              "n": 131,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.12658661708297742,
+              "mae": 20.767314474091275,
+              "coverage80": 0.7557251908396947,
+              "width80": 48.829654256806116,
+              "coverage90": 0.8473282442748091,
+              "width90": 66.70459630835147
+            },
+            "target:chats_enterprise": {
+              "n": 127,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.16926834103924387,
+              "mae": 7.026660175774041,
+              "coverage80": 0.6850393700787402,
+              "width80": 17.216122289342206,
+              "coverage90": 0.8031496062992126,
+              "width90": 22.767870572608288
+            },
+            "target:calls_free": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.16629104007053705,
+              "mae": 4.938206088635349,
+              "coverage80": 0.6976744186046512,
+              "width80": 13.367814988128899,
+              "coverage90": 0.8294573643410853,
+              "width90": 17.637275303981102
+            },
+            "target:calls_pro": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.15112822935532436,
+              "mae": 9.257990016493686,
+              "coverage80": 0.6666666666666666,
+              "width80": 21.564595385115275,
+              "coverage90": 0.8062015503875969,
+              "width90": 29.074990368628686
+            },
+            "target:calls_enterprise": {
+              "n": 132,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.1412243430329951,
+              "mae": 10.259309855374424,
+              "coverage80": 0.7727272727272727,
+              "width80": 26.06605289921616,
+              "coverage90": 0.8636363636363636,
+              "width90": 35.05691886670662
+            }
+          }
+        }
+      },
+      "14d": {
+        "all": {
+          "timestral-28m": {
+            "track": {
+              "n": 1190,
+              "conclusive": true,
+              "excluded": 28,
+              "wql": 0.10328179830763422,
+              "mae": null,
+              "coverage80": 0.7747899159663866,
+              "width80": null,
+              "coverage90": 0.8638655462184874,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10678255037341693,
+              "mae": 67.81451381597304,
+              "coverage80": 0.7644110275689223,
+              "width80": 169.30475079146842,
+              "coverage90": 0.8370927318295739,
+              "width90": 241.68610081875832
+            },
+            "channel:chats": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.09667093791880102,
+              "mae": 29.636143180063193,
+              "coverage80": 0.7969924812030075,
+              "width80": 82.62625210028244,
+              "coverage90": 0.8822055137844611,
+              "width90": 115.25055270087451
+            },
+            "channel:calls": {
+              "n": 392,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10639190663068471,
+              "mae": 17.038607412455033,
+              "coverage80": 0.7627551020408163,
+              "width80": 45.536146008238504,
+              "coverage90": 0.8724489795918368,
+              "width90": 63.11121409279959
+            },
+            "tier:free": {
+              "n": 1179,
+              "conclusive": true,
+              "excluded": 39,
+              "wql": 0.12817495554566366,
+              "mae": null,
+              "coverage80": 0.7625106022052587,
+              "width80": null,
+              "coverage90": 0.8541136556403732,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 1176,
+              "conclusive": true,
+              "excluded": 42,
+              "wql": 0.11331161228032621,
+              "mae": null,
+              "coverage80": 0.7729591836734694,
+              "width80": null,
+              "coverage90": 0.8622448979591837,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 1177,
+              "conclusive": true,
+              "excluded": 41,
+              "wql": 0.13105959982753443,
+              "mae": null,
+              "coverage80": 0.7672047578589635,
+              "width80": null,
+              "coverage90": 0.8666100254885302,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10678255037341693,
+              "mae": 67.81451381597304,
+              "coverage80": 0.7644110275689223,
+              "width80": 169.30475079146842,
+              "coverage90": 0.8370927318295739,
+              "width90": 241.68610081875832
+            },
+            "target:chats_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.09667093791880102,
+              "mae": 29.636143180063193,
+              "coverage80": 0.7969924812030075,
+              "width80": 82.62625210028244,
+              "coverage90": 0.8822055137844611,
+              "width90": 115.25055270087451
+            },
+            "target:calls_total": {
+              "n": 392,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10639190663068471,
+              "mae": 17.038607412455033,
+              "coverage80": 0.7627551020408163,
+              "width80": 45.536146008238504,
+              "coverage90": 0.8724489795918368,
+              "width90": 63.11121409279959
+            },
+            "target:tickets_free": {
+              "n": 397,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.11830596694786988,
+              "mae": 25.84620633833955,
+              "coverage80": 0.7506297229219143,
+              "width80": 63.950234593312146,
+              "coverage90": 0.836272040302267,
+              "width90": 88.79916384718581
+            },
+            "target:tickets_pro": {
+              "n": 393,
+              "conclusive": true,
+              "excluded": 13,
+              "wql": 0.10708597665300333,
+              "mae": 32.79537938630005,
+              "coverage80": 0.7735368956743003,
+              "width80": 84.76295333357561,
+              "coverage90": 0.8549618320610687,
+              "width90": 117.50049874497431
+            },
+            "target:tickets_enterprise": {
+              "n": 386,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.1260600636179693,
+              "mae": 14.745861122645245,
+              "coverage80": 0.7461139896373057,
+              "width80": 39.454703494057135,
+              "coverage90": 0.8471502590673575,
+              "width90": 53.52154259360516
+            },
+            "target:chats_free": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.11120725599645752,
+              "mae": 11.842544250881549,
+              "coverage80": 0.7757731958762887,
+              "width80": 34.42511503475229,
+              "coverage90": 0.8762886597938144,
+              "width90": 46.44769587467626
+            },
+            "target:chats_pro": {
+              "n": 394,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.1058768498013121,
+              "mae": 17.3000398723002,
+              "coverage80": 0.8020304568527918,
+              "width80": 48.124280571332434,
+              "coverage90": 0.8781725888324873,
+              "width90": 66.15572032831648
+            },
+            "target:chats_enterprise": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.1437104148376296,
+              "mae": 5.977031717595366,
+              "coverage80": 0.7603092783505154,
+              "width80": 17.203651133271837,
+              "coverage90": 0.8634020618556701,
+              "width90": 22.80046039512477
+            },
+            "target:calls_free": {
+              "n": 394,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.1550116436926636,
+              "mae": 4.616101458593068,
+              "coverage80": 0.7614213197969543,
+              "width80": 13.269334939530658,
+              "coverage90": 0.850253807106599,
+              "width90": 17.542496313298415
+            },
+            "target:calls_pro": {
+              "n": 389,
+              "conclusive": true,
+              "excluded": 17,
+              "wql": 0.12697201038666323,
+              "mae": 7.858371862102596,
+              "coverage80": 0.7429305912596401,
+              "width80": 21.500932065870582,
+              "coverage90": 0.8534704370179949,
+              "width90": 29.09666975359684
+            },
+            "target:calls_enterprise": {
+              "n": 403,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.12340832102700436,
+              "mae": 9.029013541436964,
+              "coverage80": 0.794044665012407,
+              "width80": 26.273782886287414,
+              "coverage90": 0.8883374689826302,
+              "width90": 35.43671234074065
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 1190,
+              "conclusive": true,
+              "excluded": 28,
+              "wql": 0.10382656173845717,
+              "mae": null,
+              "coverage80": 0.7764705882352941,
+              "width80": null,
+              "coverage90": 0.8613445378151261,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10739607931237244,
+              "mae": 68.38023992170368,
+              "coverage80": 0.7619047619047619,
+              "width80": 167.7642965292871,
+              "coverage90": 0.8295739348370927,
+              "width90": 238.33910280002985
+            },
+            "channel:chats": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.09693271016255661,
+              "mae": 29.704712564186345,
+              "coverage80": 0.7994987468671679,
+              "width80": 82.14667042514733,
+              "coverage90": 0.8822055137844611,
+              "width90": 114.15196688850422
+            },
+            "channel:calls": {
+              "n": 392,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10715089574044245,
+              "mae": 17.193657670702255,
+              "coverage80": 0.7678571428571429,
+              "width80": 44.955536375240406,
+              "coverage90": 0.8724489795918368,
+              "width90": 61.96737168759716
+            },
+            "tier:free": {
+              "n": 1179,
+              "conclusive": true,
+              "excluded": 39,
+              "wql": 0.12839187681653122,
+              "mae": null,
+              "coverage80": 0.7582697201017812,
+              "width80": null,
+              "coverage90": 0.8541136556403732,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 1176,
+              "conclusive": true,
+              "excluded": 42,
+              "wql": 0.11369648671079309,
+              "mae": null,
+              "coverage80": 0.7695578231292517,
+              "width80": null,
+              "coverage90": 0.8639455782312925,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 1177,
+              "conclusive": true,
+              "excluded": 41,
+              "wql": 0.13106833101161605,
+              "mae": null,
+              "coverage80": 0.7672047578589635,
+              "width80": null,
+              "coverage90": 0.8674596431605778,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10739607931237244,
+              "mae": 68.38023992170368,
+              "coverage80": 0.7619047619047619,
+              "width80": 167.7642965292871,
+              "coverage90": 0.8295739348370927,
+              "width90": 238.33910280002985
+            },
+            "target:chats_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.09693271016255661,
+              "mae": 29.704712564186345,
+              "coverage80": 0.7994987468671679,
+              "width80": 82.14667042514733,
+              "coverage90": 0.8822055137844611,
+              "width90": 114.15196688850422
+            },
+            "target:calls_total": {
+              "n": 392,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10715089574044245,
+              "mae": 17.193657670702255,
+              "coverage80": 0.7678571428571429,
+              "width80": 44.955536375240406,
+              "coverage90": 0.8724489795918368,
+              "width90": 61.96737168759716
+            },
+            "target:tickets_free": {
+              "n": 397,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.11887109176280096,
+              "mae": 26.005707459726022,
+              "coverage80": 0.7481108312342569,
+              "width80": 63.43233785941559,
+              "coverage90": 0.8413098236775819,
+              "width90": 87.52859263576248
+            },
+            "target:tickets_pro": {
+              "n": 393,
+              "conclusive": true,
+              "excluded": 13,
+              "wql": 0.107600688392831,
+              "mae": 32.96291009645729,
+              "coverage80": 0.7735368956743003,
+              "width80": 84.19703623842041,
+              "coverage90": 0.8498727735368957,
+              "width90": 116.00331100192082
+            },
+            "target:tickets_enterprise": {
+              "n": 386,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.12606394981658944,
+              "mae": 14.748033770625455,
+              "coverage80": 0.7512953367875648,
+              "width80": 39.30000638714726,
+              "coverage90": 0.8523316062176166,
+              "width90": 53.05329027324143
+            },
+            "target:chats_free": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.1112653576193507,
+              "mae": 11.901492000855121,
+              "coverage80": 0.7654639175257731,
+              "width80": 34.290847168755285,
+              "coverage90": 0.8711340206185567,
+              "width90": 46.169888402997834
+            },
+            "target:chats_pro": {
+              "n": 394,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.10629083601920501,
+              "mae": 17.33859348781218,
+              "coverage80": 0.7969543147208121,
+              "width80": 47.94497760056239,
+              "coverage90": 0.8857868020304569,
+              "width90": 65.67882046965778
+            },
+            "target:chats_enterprise": {
+              "n": 388,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.14373765982714784,
+              "mae": 5.992209761413102,
+              "coverage80": 0.7551546391752577,
+              "width80": 17.04044982084294,
+              "coverage90": 0.8608247422680413,
+              "width90": 22.526840138681155
+            },
+            "target:calls_free": {
+              "n": 394,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.15503918106744205,
+              "mae": 4.62815823772837,
+              "coverage80": 0.7614213197969543,
+              "width80": 13.234102171689726,
+              "coverage90": 0.850253807106599,
+              "width90": 17.435990085456577
+            },
+            "target:calls_pro": {
+              "n": 389,
+              "conclusive": true,
+              "excluded": 17,
+              "wql": 0.12719793572034327,
+              "mae": 7.877411271122243,
+              "coverage80": 0.7377892030848329,
+              "width80": 21.344189099603568,
+              "coverage90": 0.8560411311053985,
+              "width90": 28.756030928506338
+            },
+            "target:calls_enterprise": {
+              "n": 403,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.12340338339111087,
+              "mae": 9.043444134165572,
+              "coverage80": 0.794044665012407,
+              "width80": 25.9479553610752,
+              "coverage90": 0.8883374689826302,
+              "width90": 34.85433474367961
+            }
+          }
+        },
+        "ordinary": {
+          "timestral-28m": {
+            "track": {
+              "n": 1016,
+              "conclusive": true,
+              "excluded": 25,
+              "wql": 0.07038405026759902,
+              "mae": null,
+              "coverage80": 0.8464566929133859,
+              "width80": null,
+              "coverage90": 0.9330708661417323,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 343,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.06935838974901343,
+              "mae": 43.393239012960095,
+              "coverage80": 0.8483965014577259,
+              "width80": 164.13172761344353,
+              "coverage90": 0.9154518950437318,
+              "width90": 234.5669619724285
+            },
+            "channel:chats": {
+              "n": 340,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.06707003774850773,
+              "mae": 20.788607496373793,
+              "coverage80": 0.861764705882353,
+              "width80": 81.11727447509766,
+              "coverage90": 0.9470588235294117,
+              "width90": 113.26816056195428
+            },
+            "channel:calls": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.07472372330527588,
+              "mae": 12.180867593209666,
+              "coverage80": 0.8288288288288288,
+              "width80": 44.7335576237859,
+              "coverage90": 0.9369369369369369,
+              "width90": 62.07392073393584
+            },
+            "tier:free": {
+              "n": 1006,
+              "conclusive": true,
+              "excluded": 35,
+              "wql": 0.10066903792078406,
+              "mae": null,
+              "coverage80": 0.8250497017892644,
+              "width80": null,
+              "coverage90": 0.9125248508946322,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 1005,
+              "conclusive": true,
+              "excluded": 36,
+              "wql": 0.08277505206429431,
+              "mae": null,
+              "coverage80": 0.844776119402985,
+              "width80": null,
+              "coverage90": 0.9273631840796019,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 1001,
+              "conclusive": true,
+              "excluded": 40,
+              "wql": 0.10546216944599544,
+              "mae": null,
+              "coverage80": 0.8211788211788211,
+              "width80": null,
+              "coverage90": 0.9210789210789211,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 343,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.06935838974901343,
+              "mae": 43.393239012960095,
+              "coverage80": 0.8483965014577259,
+              "width80": 164.13172761344353,
+              "coverage90": 0.9154518950437318,
+              "width90": 234.5669619724285
+            },
+            "target:chats_total": {
+              "n": 340,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.06707003774850773,
+              "mae": 20.788607496373793,
+              "coverage80": 0.861764705882353,
+              "width80": 81.11727447509766,
+              "coverage90": 0.9470588235294117,
+              "width90": 113.26816056195428
+            },
+            "target:calls_total": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.07472372330527588,
+              "mae": 12.180867593209666,
+              "coverage80": 0.8288288288288288,
+              "width80": 44.7335576237859,
+              "coverage90": 0.9369369369369369,
+              "width90": 62.07392073393584
+            },
+            "target:tickets_free": {
+              "n": 338,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.08070337673579078,
+              "mae": 17.382493826059196,
+              "coverage80": 0.8372781065088757,
+              "width80": 62.23589446840907,
+              "coverage90": 0.9053254437869822,
+              "width90": 86.50219057297565
+            },
+            "target:tickets_pro": {
+              "n": 337,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.07116641396245607,
+              "mae": 21.45800502788419,
+              "coverage80": 0.857566765578635,
+              "width80": 82.52528752629765,
+              "coverage90": 0.9317507418397626,
+              "width90": 114.47073973251025
+            },
+            "target:tickets_enterprise": {
+              "n": 327,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.09400064325145506,
+              "mae": 10.677117245642053,
+              "coverage80": 0.8287461773700305,
+              "width80": 38.51335344693712,
+              "coverage90": 0.9143730886850153,
+              "width90": 52.298927808755764
+            },
+            "target:chats_free": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.0867130019848556,
+              "mae": 9.110967000325521,
+              "coverage80": 0.8348348348348348,
+              "width80": 33.84720927745372,
+              "coverage90": 0.93993993993994,
+              "width90": 45.72510668894908
+            },
+            "target:chats_pro": {
+              "n": 335,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.07706126094765427,
+              "mae": 12.631078532204699,
+              "coverage80": 0.8686567164179104,
+              "width80": 47.27602933058098,
+              "coverage90": 0.9462686567164179,
+              "width90": 65.05582178599799
+            },
+            "target:chats_enterprise": {
+              "n": 330,
+              "conclusive": true,
+              "excluded": 17,
+              "wql": 0.1266160484026205,
+              "mae": 5.194563120061701,
+              "coverage80": 0.7909090909090909,
+              "width80": 16.953226433378276,
+              "coverage90": 0.9,
+              "width90": 22.477425737091988
+            },
+            "target:calls_free": {
+              "n": 335,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.1345907350417058,
+              "mae": 3.9459048513156265,
+              "coverage80": 0.8029850746268656,
+              "width80": 13.107445816495526,
+              "coverage90": 0.8925373134328358,
+              "width90": 17.331291000878633
+            },
+            "target:calls_pro": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10009748128277257,
+              "mae": 6.141882097398913,
+              "coverage80": 0.8078078078078078,
+              "width80": 21.165076951722842,
+              "coverage90": 0.9039039039039038,
+              "width90": 28.66589330266546
+            },
+            "target:calls_enterprise": {
+              "n": 344,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09576981668391076,
+              "mae": 7.076046627621318,
+              "coverage80": 0.8430232558139535,
+              "width80": 26.02077929363694,
+              "coverage90": 0.9476744186046512,
+              "width90": 35.10202673424122
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 1016,
+              "conclusive": true,
+              "excluded": 25,
+              "wql": 0.07131793052907431,
+              "mae": null,
+              "coverage80": 0.8513779527559056,
+              "width80": null,
+              "coverage90": 0.9291338582677166,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 343,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.07030878460612092,
+              "mae": 44.04868701456587,
+              "coverage80": 0.8513119533527697,
+              "width80": 162.9462621483094,
+              "coverage90": 0.9067055393586005,
+              "width90": 231.65640396696486
+            },
+            "channel:chats": {
+              "n": 340,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.06769537587506774,
+              "mae": 20.901961786606734,
+              "coverage80": 0.8647058823529412,
+              "width80": 80.81538357454188,
+              "coverage90": 0.9470588235294117,
+              "width90": 112.38188656077665
+            },
+            "channel:calls": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.07594963110603427,
+              "mae": 12.393437600350595,
+              "coverage80": 0.8378378378378378,
+              "width80": 44.22608954627235,
+              "coverage90": 0.933933933933934,
+              "width90": 61.01977395868158
+            },
+            "tier:free": {
+              "n": 1006,
+              "conclusive": true,
+              "excluded": 35,
+              "wql": 0.10124622367559477,
+              "mae": null,
+              "coverage80": 0.8210735586481114,
+              "width80": null,
+              "coverage90": 0.9125248508946322,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 1005,
+              "conclusive": true,
+              "excluded": 36,
+              "wql": 0.08344796107866624,
+              "mae": null,
+              "coverage80": 0.8427860696517413,
+              "width80": null,
+              "coverage90": 0.9303482587064676,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 1001,
+              "conclusive": true,
+              "excluded": 40,
+              "wql": 0.10577941354678261,
+              "mae": null,
+              "coverage80": 0.8211788211788211,
+              "width80": null,
+              "coverage90": 0.9240759240759241,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 343,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.07030878460612092,
+              "mae": 44.04868701456587,
+              "coverage80": 0.8513119533527697,
+              "width80": 162.9462621483094,
+              "coverage90": 0.9067055393586005,
+              "width90": 231.65640396696486
+            },
+            "target:chats_total": {
+              "n": 340,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.06769537587506774,
+              "mae": 20.901961786606734,
+              "coverage80": 0.8647058823529412,
+              "width80": 80.81538357454188,
+              "coverage90": 0.9470588235294117,
+              "width90": 112.38188656077665
+            },
+            "target:calls_total": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.07594963110603427,
+              "mae": 12.393437600350595,
+              "coverage80": 0.8378378378378378,
+              "width80": 44.22608954627235,
+              "coverage90": 0.933933933933934,
+              "width90": 61.01977395868158
+            },
+            "target:tickets_free": {
+              "n": 338,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.08165714621880384,
+              "mae": 17.59534808728822,
+              "coverage80": 0.8372781065088757,
+              "width80": 61.86915346856653,
+              "coverage90": 0.9112426035502958,
+              "width90": 85.42672516185151
+            },
+            "target:tickets_pro": {
+              "n": 337,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.07194199818277842,
+              "mae": 21.66133269358106,
+              "coverage80": 0.857566765578635,
+              "width80": 82.13542100583764,
+              "coverage90": 0.9258160237388724,
+              "width90": 113.21502823645707
+            },
+            "target:tickets_enterprise": {
+              "n": 327,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.09417198061406491,
+              "mae": 10.679409283745908,
+              "coverage80": 0.8348623853211009,
+              "width80": 38.44630741854326,
+              "coverage90": 0.9235474006116208,
+              "width90": 51.945793344340196
+            },
+            "target:chats_free": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.08718046796324407,
+              "mae": 9.201137382346946,
+              "coverage80": 0.8228228228228228,
+              "width80": 33.76516050046629,
+              "coverage90": 0.933933933933934,
+              "width90": 45.507502243683504
+            },
+            "target:chats_pro": {
+              "n": 335,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.0779046384918132,
+              "mae": 12.703738073092788,
+              "coverage80": 0.8626865671641791,
+              "width80": 47.17798705599201,
+              "coverage90": 0.9552238805970149,
+              "width90": 64.6746047404275
+            },
+            "target:chats_enterprise": {
+              "n": 330,
+              "conclusive": true,
+              "excluded": 17,
+              "wql": 0.1267601724652297,
+              "mae": 5.216027921618838,
+              "coverage80": 0.7848484848484848,
+              "width80": 16.794969876607258,
+              "coverage90": 0.9,
+              "width90": 22.21191749861746
+            },
+            "target:calls_free": {
+              "n": 335,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.13490105684473638,
+              "mae": 3.9637895014748645,
+              "coverage80": 0.8029850746268656,
+              "width80": 13.08528661016208,
+              "coverage90": 0.8925373134328358,
+              "width90": 17.242693374406045
+            },
+            "target:calls_pro": {
+              "n": 333,
+              "conclusive": true,
+              "excluded": 14,
+              "wql": 0.10049724656140707,
+              "mae": 6.1710631167208465,
+              "coverage80": 0.8078078078078078,
+              "width80": 21.0313879734761,
+              "coverage90": 0.9099099099099099,
+              "width90": 28.36020938770191
+            },
+            "target:calls_enterprise": {
+              "n": 344,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.09640608756105322,
+              "mae": 7.127957582473755,
+              "coverage80": 0.8430232558139535,
+              "width80": 25.73596603925838,
+              "coverage90": 0.9476744186046512,
+              "width90": 34.571974299674814
+            }
+          }
+        },
+        "shock": {
+          "timestral-28m": {
+            "track": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.4010732241722801,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4159612971854884,
+              "mae": 403.64778682163785,
+              "coverage80": 0.0,
+              "width80": 143.97757066999162,
+              "coverage90": 0.0,
+              "width90": 206.10995047433036
+            },
+            "channel:chats": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38775369295831874,
+              "mae": 174.53023638044084,
+              "coverage80": 0.0,
+              "width80": 72.36830738612584,
+              "coverage90": 0.0,
+              "width90": 100.89796393258231
+            },
+            "channel:calls": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.399504682373033,
+              "mae": 95.36475099836078,
+              "coverage80": 0.0,
+              "width80": 42.057359422956196,
+              "coverage90": 0.0,
+              "width90": 57.4183281489781
+            },
+            "tier:free": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.3926400288498491,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.11904761904761904,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.3870391199101817,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.3856378425173384,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.047619047619047616,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4159612971854884,
+              "mae": 403.64778682163785,
+              "coverage80": 0.0,
+              "width80": 143.97757066999162,
+              "coverage90": 0.0,
+              "width90": 206.10995047433036
+            },
+            "target:chats_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.38775369295831874,
+              "mae": 174.53023638044084,
+              "coverage80": 0.0,
+              "width80": 72.36830738612584,
+              "coverage90": 0.0,
+              "width90": 100.89796393258231
+            },
+            "target:calls_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.399504682373033,
+              "mae": 95.36475099836078,
+              "coverage80": 0.0,
+              "width80": 42.057359422956196,
+              "coverage90": 0.0,
+              "width90": 57.4183281489781
+            },
+            "target:tickets_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.42999748710977603,
+              "mae": 146.4068091256278,
+              "coverage80": 0.0,
+              "width80": 55.9361207144601,
+              "coverage90": 0.0,
+              "width90": 77.86672047206334
+            },
+            "target:tickets_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4142001213177331,
+              "mae": 191.95343453543526,
+              "coverage80": 0.0,
+              "width80": 72.53616333007812,
+              "coverage90": 0.0,
+              "width90": 102.04414367675781
+            },
+            "target:tickets_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3873252223511353,
+              "mae": 67.9272815159389,
+              "coverage80": 0.0,
+              "width80": 36.97817475455148,
+              "coverage90": 0.0,
+              "width90": 49.77243559701102
+            },
+            "target:chats_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3758547837908468,
+              "mae": 59.54414749145508,
+              "coverage80": 0.0,
+              "width80": 33.1179564339774,
+              "coverage90": 0.07142857142857142,
+              "width90": 44.138889176504954
+            },
+            "target:chats_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3844431018189636,
+              "mae": 92.28188024248395,
+              "coverage80": 0.0,
+              "width80": 43.95219285147531,
+              "coverage90": 0.0,
+              "width90": 60.103218351091655
+            },
+            "target:chats_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3692341742083448,
+              "mae": 23.442831175667898,
+              "coverage80": 0.14285714285714285,
+              "width80": 16.591003826686315,
+              "coverage90": 0.14285714285714285,
+              "width90": 21.888192994253977
+            },
+            "target:calls_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.37206781564892444,
+              "mae": 16.70910120010376,
+              "coverage80": 0.14285714285714285,
+              "width80": 13.035432815551758,
+              "coverage90": 0.2857142857142857,
+              "width90": 16.970190116337367
+            },
+            "target:calls_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.36247413659384836,
+              "mae": 34.07186835152762,
+              "coverage80": 0.0,
+              "width80": 21.045298167637416,
+              "coverage90": 0.0,
+              "width90": 28.170802661350795
+            },
+            "target:calls_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4003541309925352,
+              "mae": 44.51596805027553,
+              "coverage80": 0.0,
+              "width80": 23.307653972080775,
+              "coverage90": 0.0,
+              "width90": 31.489991188049316
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.39397014941911834,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.40763164169557387,
+              "mae": 399.30904279436385,
+              "coverage80": 0.0,
+              "width80": 149.64475032261439,
+              "coverage90": 0.0,
+              "width90": 214.2939910888672
+            },
+            "channel:chats": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3806678189075203,
+              "mae": 172.64861733572823,
+              "coverage80": 0.0,
+              "width80": 73.71420615059989,
+              "coverage90": 0.0,
+              "width90": 103.08965900966099
+            },
+            "channel:calls": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.39361098765426095,
+              "mae": 94.48281587873187,
+              "coverage80": 0.0,
+              "width80": 42.80604934692383,
+              "coverage90": 0.0,
+              "width90": 58.45988300868443
+            },
+            "tier:free": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.3877694865745946,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.11904761904761904,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.3812768884190823,
+              "mae": null,
+              "coverage80": 0.0,
+              "width80": null,
+              "coverage90": 0.0,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.37958206631402885,
+              "mae": null,
+              "coverage80": 0.047619047619047616,
+              "width80": null,
+              "coverage90": 0.047619047619047616,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.40763164169557387,
+              "mae": 399.30904279436385,
+              "coverage80": 0.0,
+              "width80": 149.64475032261439,
+              "coverage90": 0.0,
+              "width90": 214.2939910888672
+            },
+            "target:chats_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3806678189075203,
+              "mae": 172.64861733572823,
+              "coverage80": 0.0,
+              "width80": 73.71420615059989,
+              "coverage90": 0.0,
+              "width90": 103.08965900966099
+            },
+            "target:calls_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.39361098765426095,
+              "mae": 94.48281587873187,
+              "coverage80": 0.0,
+              "width80": 42.80604934692383,
+              "coverage90": 0.0,
+              "width90": 58.45988300868443
+            },
+            "target:tickets_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.423101183675671,
+              "mae": 145.17614528111048,
+              "coverage80": 0.0,
+              "width80": 57.883949279785156,
+              "coverage90": 0.0,
+              "width90": 80.42687443324498
+            },
+            "target:tickets_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4076384249647065,
+              "mae": 189.59490203857422,
+              "coverage80": 0.0,
+              "width80": 75.60984747750419,
+              "coverage90": 0.0,
+              "width90": 105.59606279645648
+            },
+            "target:tickets_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.379766341848305,
+              "mae": 67.09095546177456,
+              "coverage80": 0.0,
+              "width80": 37.925692967006135,
+              "coverage90": 0.0,
+              "width90": 50.99752031053816
+            },
+            "target:chats_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3710380238270013,
+              "mae": 59.16491099766323,
+              "coverage80": 0.0,
+              "width80": 33.73299053737095,
+              "coverage90": 0.07142857142857142,
+              "width90": 45.01163196563721
+            },
+            "target:chats_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.37679594571699526,
+              "mae": 91.23877552577427,
+              "coverage80": 0.0,
+              "width80": 45.08475112915039,
+              "coverage90": 0.0,
+              "width90": 61.72483280726841
+            },
+            "target:chats_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.366570804705643,
+              "mae": 23.30792018345424,
+              "coverage80": 0.14285714285714285,
+              "width80": 16.592196260179794,
+              "coverage90": 0.14285714285714285,
+              "width90": 21.85625491823469
+            },
+            "target:calls_free": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.36916925222111147,
+              "mae": 16.602033887590682,
+              "coverage80": 0.14285714285714285,
+              "width80": 13.16627584184919,
+              "coverage90": 0.2857142857142857,
+              "width90": 17.120842797415598
+            },
+            "target:calls_pro": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3593962945755453,
+              "mae": 33.81646088191441,
+              "coverage80": 0.0,
+              "width80": 21.24688461848668,
+              "coverage90": 0.0,
+              "width90": 28.329722132001603
+            },
+            "target:calls_enterprise": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.3924090523881386,
+              "mae": 44.00333377293178,
+              "coverage80": 0.0,
+              "width80": 23.757900646754674,
+              "coverage90": 0.0,
+              "width90": 32.099775314331055
+            }
+          }
+        },
+        "known_event": {
+          "timestral-28m": {
+            "track": {
+              "n": 138,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.19394457134189813,
+              "mae": null,
+              "coverage80": 0.4492753623188406,
+              "width80": null,
+              "coverage90": 0.5797101449275363,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.22605154081270135,
+              "mae": 181.4895283092152,
+              "coverage80": 0.3181818181818182,
+              "width80": 219.89378599687055,
+              "coverage90": 0.45454545454545453,
+              "width90": 311.34892168912023
+            },
+            "channel:chats": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17064452745356803,
+              "mae": 59.53083638941988,
+              "coverage80": 0.5319148936170213,
+              "width80": 97.01741141461312,
+              "coverage90": 0.6382978723404256,
+              "width90": 134.37152489195478
+            },
+            "channel:calls": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.18513764575942498,
+              "mae": 32.969495570406,
+              "coverage80": 0.48936170212765956,
+              "width80": 52.437445295617934,
+              "coverage90": 0.6382978723404256,
+              "width90": 72.36813338259434
+            },
+            "tier:free": {
+              "n": 137,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.19551745749737534,
+              "mae": null,
+              "coverage80": 0.48905109489051096,
+              "width80": null,
+              "coverage90": 0.6131386861313869,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 135,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.1987469296467684,
+              "mae": null,
+              "coverage80": 0.4444444444444444,
+              "width80": null,
+              "coverage90": 0.6074074074074074,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 140,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.19018154081108093,
+              "mae": null,
+              "coverage80": 0.5642857142857143,
+              "width80": null,
+              "coverage90": 0.6857142857142857,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.22605154081270135,
+              "mae": 181.4895283092152,
+              "coverage80": 0.3181818181818182,
+              "width80": 219.89378599687055,
+              "coverage90": 0.45454545454545453,
+              "width90": 311.34892168912023
+            },
+            "target:chats_total": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17064452745356803,
+              "mae": 59.53083638941988,
+              "coverage80": 0.5319148936170213,
+              "width80": 97.01741141461312,
+              "coverage90": 0.6382978723404256,
+              "width90": 134.37152489195478
+            },
+            "target:calls_total": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.18513764575942498,
+              "mae": 32.969495570406,
+              "coverage80": 0.48936170212765956,
+              "width80": 52.437445295617934,
+              "coverage90": 0.6382978723404256,
+              "width90": 72.36813338259434
+            },
+            "target:tickets_free": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.22677537683440746,
+              "mae": 61.48902487247548,
+              "coverage80": 0.3191489361702128,
+              "width80": 79.33341509230594,
+              "coverage90": 0.5531914893617021,
+              "width90": 109.43245502228433
+            },
+            "target:tickets_pro": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.2132907321260451,
+              "mae": 81.61997188221325,
+              "coverage80": 0.3409090909090909,
+              "width80": 106.87545724348588,
+              "coverage90": 0.5,
+              "width90": 147.0135074962269
+            },
+            "target:tickets_enterprise": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.22251024773829436,
+              "mae": 32.68739400011428,
+              "coverage80": 0.3617021276595745,
+              "width80": 47.18232783865422,
+              "coverage90": 0.5957446808510638,
+              "width90": 63.66748136155149
+            },
+            "target:chats_free": {
+              "n": 43,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.16383509601319865,
+              "mae": 20.764612153519032,
+              "coverage80": 0.5348837209302325,
+              "width80": 39.58799992051235,
+              "coverage90": 0.6046511627906976,
+              "width90": 53.09679018064987
+            },
+            "target:chats_pro": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17814861289996295,
+              "mae": 33.209390843168215,
+              "coverage80": 0.5319148936170213,
+              "width80": 55.6246918211592,
+              "coverage90": 0.6170212765957447,
+              "width90": 76.05964896019469
+            },
+            "target:chats_enterprise": {
+              "n": 46,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.156452993353847,
+              "mae": 7.155532546665357,
+              "coverage80": 0.6956521739130435,
+              "width80": 19.28130811193715,
+              "coverage90": 0.782608695652174,
+              "width90": 25.508080005645752
+            },
+            "target:calls_free": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.19594189964451986,
+              "mae": 6.5230544475798915,
+              "coverage80": 0.6170212765957447,
+              "width80": 14.58462221064466,
+              "coverage90": 0.6808510638297872,
+              "width90": 19.32414534751405
+            },
+            "target:calls_pro": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.20480144391429714,
+              "mae": 14.119095108725809,
+              "coverage80": 0.45454545454545453,
+              "width80": 24.328652902082965,
+              "coverage90": 0.7045454545454546,
+              "width90": 32.82513241334395
+            },
+            "target:calls_enterprise": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.19158138134110142,
+              "mae": 15.13361805043322,
+              "coverage80": 0.6382978723404256,
+              "width80": 29.03154239248722,
+              "coverage90": 0.6808510638297872,
+              "width90": 39.09601459097355
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 138,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.19499817583246107,
+              "mae": null,
+              "coverage80": 0.427536231884058,
+              "width80": null,
+              "coverage90": 0.5869565217391305,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.2278712644143639,
+              "mae": 182.65607591108844,
+              "coverage80": 0.2727272727272727,
+              "width80": 213.69125851717862,
+              "coverage90": 0.45454545454545453,
+              "width90": 301.5798159512606
+            },
+            "channel:chats": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17137750351981998,
+              "mae": 59.75635382469664,
+              "coverage80": 0.5319148936170213,
+              "width80": 94.82132201499127,
+              "coverage90": 0.6382978723404256,
+              "width90": 130.9425792288273
+            },
+            "channel:calls": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.18574575956319936,
+              "mae": 32.98846240753823,
+              "coverage80": 0.46808510638297873,
+              "width80": 50.97177221419963,
+              "coverage90": 0.6595744680851063,
+              "width90": 70.00287701221222
+            },
+            "tier:free": {
+              "n": 137,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.19535822706454273,
+              "mae": null,
+              "coverage80": 0.48175182481751827,
+              "width80": null,
+              "coverage90": 0.6131386861313869,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 135,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.19965099309681186,
+              "mae": null,
+              "coverage80": 0.42962962962962964,
+              "width80": null,
+              "coverage90": 0.6,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 140,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.19057097096283845,
+              "mae": null,
+              "coverage80": 0.5642857142857143,
+              "width80": null,
+              "coverage90": 0.6714285714285714,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.2278712644143639,
+              "mae": 182.65607591108844,
+              "coverage80": 0.2727272727272727,
+              "width80": 213.69125851717862,
+              "coverage90": 0.45454545454545453,
+              "width90": 301.5798159512606
+            },
+            "target:chats_total": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17137750351981998,
+              "mae": 59.75635382469664,
+              "coverage80": 0.5319148936170213,
+              "width80": 94.82132201499127,
+              "coverage90": 0.6382978723404256,
+              "width90": 130.9425792288273
+            },
+            "target:calls_total": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.18574575956319936,
+              "mae": 32.98846240753823,
+              "coverage80": 0.46808510638297873,
+              "width80": 50.97177221419963,
+              "coverage90": 0.6595744680851063,
+              "width90": 70.00287701221222
+            },
+            "target:tickets_free": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.22768204190743133,
+              "mae": 61.58253933521027,
+              "coverage80": 0.2978723404255319,
+              "width80": 77.12596519957198,
+              "coverage90": 0.5531914893617021,
+              "width90": 105.8230378171231
+            },
+            "target:tickets_pro": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.21455165405320376,
+              "mae": 82.09931113503195,
+              "coverage80": 0.3409090909090909,
+              "width80": 104.0070897882635,
+              "coverage90": 0.5,
+              "width90": 142.35360873829234
+            },
+            "target:tickets_enterprise": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.22428384578066418,
+              "mae": 32.897886803809634,
+              "coverage80": 0.3617021276595745,
+              "width80": 46.092843562998674,
+              "coverage90": 0.574468085106383,
+              "width90": 61.91342844861619
+            },
+            "target:chats_free": {
+              "n": 43,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.16327217930760393,
+              "mae": 20.6978750894236,
+              "coverage80": 0.5348837209302325,
+              "width80": 38.81182355658952,
+              "coverage90": 0.6046511627906976,
+              "width90": 51.99881757691849
+            },
+            "target:chats_pro": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.17902424893135796,
+              "mae": 33.27526709373961,
+              "coverage80": 0.5319148936170213,
+              "width80": 54.53825816702336,
+              "coverage90": 0.6170212765957447,
+              "width90": 74.3666763305664
+            },
+            "target:chats_enterprise": {
+              "n": 46,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.15665495387810857,
+              "mae": 7.158501542132834,
+              "coverage80": 0.6956521739130435,
+              "width80": 19.04134511947632,
+              "coverage90": 0.7608695652173914,
+              "width90": 25.115716457366943
+            },
+            "target:calls_free": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.19512045997859284,
+              "mae": 6.519224166870117,
+              "coverage80": 0.6170212765957447,
+              "width80": 14.410119645139003,
+              "coverage90": 0.6808510638297872,
+              "width90": 19.018826251334332
+            },
+            "target:calls_pro": {
+              "n": 44,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.2053770763058739,
+              "mae": 14.14009276303378,
+              "coverage80": 0.4090909090909091,
+              "width80": 23.89092376015403,
+              "coverage90": 0.6818181818181818,
+              "width90": 32.0735128142617
+            },
+            "target:calls_enterprise": {
+              "n": 47,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.1907741132297426,
+              "mae": 15.008188612917637,
+              "coverage80": 0.6382978723404256,
+              "width80": 28.19372095960252,
+              "coverage90": 0.6808510638297872,
+              "width90": 37.81343119195167
+            }
+          }
+        },
+        "known_event_week": {
+          "timestral-28m": {
+            "track": {
+              "n": 776,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.12382592907668748,
+              "mae": null,
+              "coverage80": 0.7319587628865979,
+              "width80": null,
+              "coverage90": 0.8234536082474226,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.12971752224138663,
+              "mae": 84.14051349346454,
+              "coverage80": 0.7115384615384616,
+              "width80": 176.99374154897836,
+              "coverage90": 0.7846153846153846,
+              "width90": 253.00525430532602
+            },
+            "channel:chats": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11528493671528084,
+              "mae": 35.65240089681618,
+              "coverage80": 0.7451737451737451,
+              "width80": 86.01873004574573,
+              "coverage90": 0.8532818532818532,
+              "width90": 120.06841219161929
+            },
+            "channel:calls": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12647532827339497,
+              "mae": 20.030886163971303,
+              "coverage80": 0.7392996108949417,
+              "width80": 47.222424354998516,
+              "coverage90": 0.8326848249027238,
+              "width90": 65.56078907116841
+            },
+            "tier:free": {
+              "n": 775,
+              "conclusive": true,
+              "excluded": 23,
+              "wql": 0.14468309593289483,
+              "mae": null,
+              "coverage80": 0.7148387096774194,
+              "width80": null,
+              "coverage90": 0.8206451612903226,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 776,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.13148071426356822,
+              "mae": null,
+              "coverage80": 0.7229381443298969,
+              "width80": null,
+              "coverage90": 0.8260309278350515,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 772,
+              "conclusive": true,
+              "excluded": 26,
+              "wql": 0.14969847121610189,
+              "mae": null,
+              "coverage80": 0.7266839378238342,
+              "width80": null,
+              "coverage90": 0.8264248704663213,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.12971752224138663,
+              "mae": 84.14051349346454,
+              "coverage80": 0.7115384615384616,
+              "width80": 176.99374154897836,
+              "coverage90": 0.7846153846153846,
+              "width90": 253.00525430532602
+            },
+            "target:chats_total": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11528493671528084,
+              "mae": 35.65240089681618,
+              "coverage80": 0.7451737451737451,
+              "width80": 86.01873004574573,
+              "coverage90": 0.8532818532818532,
+              "width90": 120.06841219161929
+            },
+            "target:calls_total": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12647532827339497,
+              "mae": 20.030886163971303,
+              "coverage80": 0.7392996108949417,
+              "width80": 47.222424354998516,
+              "coverage90": 0.8326848249027238,
+              "width90": 65.56078907116841
+            },
+            "target:tickets_free": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.14354076984022754,
+              "mae": 31.965942412156323,
+              "coverage80": 0.676923076923077,
+              "width80": 66.40067951495831,
+              "coverage90": 0.7769230769230769,
+              "width90": 92.34588191692646
+            },
+            "target:tickets_pro": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12831857551858747,
+              "mae": 39.98412426900307,
+              "coverage80": 0.7003891050583657,
+              "width80": 88.44576833405847,
+              "coverage90": 0.8132295719844358,
+              "width90": 122.93752493654243
+            },
+            "target:tickets_enterprise": {
+              "n": 254,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.14386469111978384,
+              "mae": 17.055058366670384,
+              "coverage80": 0.7047244094488189,
+              "width80": 40.60033326637088,
+              "coverage90": 0.8070866141732284,
+              "width90": 55.30749338255154
+            },
+            "target:chats_free": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12539683337756136,
+              "mae": 13.717830079074963,
+              "coverage80": 0.7354085603112841,
+              "width80": 35.24087034589122,
+              "coverage90": 0.8521400778210116,
+              "width90": 47.60404139270115
+            },
+            "target:chats_pro": {
+              "n": 261,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.12297945191493737,
+              "mae": 20.09995135310966,
+              "coverage80": 0.7624521072796935,
+              "width80": 49.99800111324851,
+              "coverage90": 0.8390804597701149,
+              "width90": 68.75130049022222
+            },
+            "target:chats_enterprise": {
+              "n": 254,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.16469681736139105,
+              "mae": 6.845911262542244,
+              "coverage80": 0.7047244094488189,
+              "width80": 17.548737165496107,
+              "coverage90": 0.8188976377952756,
+              "width90": 23.31835675051832
+            },
+            "target:calls_free": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.16511168458089553,
+              "mae": 4.918871247491171,
+              "coverage80": 0.7325581395348837,
+              "width80": 13.591991260070209,
+              "coverage90": 0.8333333333333334,
+              "width90": 18.00575891206431
+            },
+            "target:calls_pro": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.14314411535717983,
+              "mae": 8.774326028749924,
+              "coverage80": 0.7054263565891473,
+              "width80": 22.068323882051217,
+              "coverage90": 0.8255813953488372,
+              "width90": 29.92134616910949
+            },
+            "target:calls_enterprise": {
+              "n": 264,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.1405339051671307,
+              "mae": 10.171034227718007,
+              "coverage80": 0.7689393939393939,
+              "width80": 26.990818825635042,
+              "coverage90": 0.8522727272727273,
+              "width90": 36.484303431077436
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 776,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.12451681489106887,
+              "mae": null,
+              "coverage80": 0.7319587628865979,
+              "width80": null,
+              "coverage90": 0.8182989690721649,
+              "width90": null
+            },
+            "channel:tickets": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.13043976360900406,
+              "mae": 84.99178249652569,
+              "coverage80": 0.7076923076923077,
+              "width80": 172.7486910893367,
+              "coverage90": 0.7730769230769231,
+              "width90": 245.3951134314904
+            },
+            "channel:chats": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11556437250395371,
+              "mae": 35.73264810569498,
+              "coverage80": 0.749034749034749,
+              "width80": 84.55273078123115,
+              "coverage90": 0.8494208494208494,
+              "width90": 117.61061579288203
+            },
+            "channel:calls": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12754630856024884,
+              "mae": 20.25827317293516,
+              "coverage80": 0.7392996108949417,
+              "width80": 46.14204200418079,
+              "coverage90": 0.8326848249027238,
+              "width90": 63.64428136506433
+            },
+            "tier:free": {
+              "n": 775,
+              "conclusive": true,
+              "excluded": 23,
+              "wql": 0.1448870724214492,
+              "mae": null,
+              "coverage80": 0.7070967741935484,
+              "width80": null,
+              "coverage90": 0.8206451612903226,
+              "width90": null
+            },
+            "tier:pro": {
+              "n": 776,
+              "conclusive": true,
+              "excluded": 22,
+              "wql": 0.13194818546052978,
+              "mae": null,
+              "coverage80": 0.720360824742268,
+              "width80": null,
+              "coverage90": 0.8273195876288659,
+              "width90": null
+            },
+            "tier:enterprise": {
+              "n": 772,
+              "conclusive": true,
+              "excluded": 26,
+              "wql": 0.1496552419731658,
+              "mae": null,
+              "coverage80": 0.7227979274611399,
+              "width80": null,
+              "coverage90": 0.8251295336787565,
+              "width90": null
+            },
+            "target:tickets_total": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.13043976360900406,
+              "mae": 84.99178249652569,
+              "coverage80": 0.7076923076923077,
+              "width80": 172.7486910893367,
+              "coverage90": 0.7730769230769231,
+              "width90": 245.3951134314904
+            },
+            "target:chats_total": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.11556437250395371,
+              "mae": 35.73264810569498,
+              "coverage80": 0.749034749034749,
+              "width80": 84.55273078123115,
+              "coverage90": 0.8494208494208494,
+              "width90": 117.61061579288203
+            },
+            "target:calls_total": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12754630856024884,
+              "mae": 20.25827317293516,
+              "coverage80": 0.7392996108949417,
+              "width80": 46.14204200418079,
+              "coverage90": 0.8326848249027238,
+              "width90": 63.64428136506433
+            },
+            "target:tickets_free": {
+              "n": 260,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.14436423725177927,
+              "mae": 32.21168726407564,
+              "coverage80": 0.6730769230769231,
+              "width80": 64.8965942969689,
+              "coverage90": 0.7807692307692308,
+              "width90": 89.55443256084736
+            },
+            "target:tickets_pro": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.1289574502362688,
+              "mae": 40.243968711288986,
+              "coverage80": 0.7042801556420234,
+              "width80": 86.6854375104496,
+              "coverage90": 0.8015564202334631,
+              "width90": 119.68119868415803
+            },
+            "target:tickets_enterprise": {
+              "n": 254,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.14386353405268143,
+              "mae": 17.070567874457893,
+              "coverage80": 0.7047244094488189,
+              "width80": 40.01879650025856,
+              "coverage90": 0.8110236220472441,
+              "width90": 54.17206050091841
+            },
+            "target:chats_free": {
+              "n": 257,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.12533412700571792,
+              "mae": 13.77540524553232,
+              "coverage80": 0.7159533073929961,
+              "width80": 34.8243225409363,
+              "coverage90": 0.8521400778210116,
+              "width90": 46.915620314008066
+            },
+            "target:chats_pro": {
+              "n": 261,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.123395943074746,
+              "mae": 20.137270375686587,
+              "coverage80": 0.7547892720306514,
+              "width80": 49.33740905235554,
+              "coverage90": 0.8505747126436781,
+              "width90": 67.61897314371276
+            },
+            "target:chats_enterprise": {
+              "n": 254,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.1648722057150383,
+              "mae": 6.867812167941116,
+              "coverage80": 0.6929133858267716,
+              "width80": 17.284051842576876,
+              "coverage90": 0.8110236220472441,
+              "width90": 22.885508770079124
+            },
+            "target:calls_free": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.16496285300685043,
+              "mae": 4.927422323892283,
+              "coverage80": 0.7325581395348837,
+              "width80": 13.470650940902473,
+              "coverage90": 0.8294573643410853,
+              "width90": 17.76387541608293
+            },
+            "target:calls_pro": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.14349116307057455,
+              "mae": 8.805770400882691,
+              "coverage80": 0.7015503875968992,
+              "width80": 21.759685764017032,
+              "coverage90": 0.8294573643410853,
+              "width90": 29.340540819389876
+            },
+            "target:calls_enterprise": {
+              "n": 264,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.1402299861517776,
+              "mae": 10.172828956083817,
+              "coverage80": 0.7689393939393939,
+              "width80": 26.39411244247899,
+              "coverage90": 0.8522727272727273,
+              "width90": 35.48923606583566
+            }
+          }
+        }
+      }
+    },
+    "revops": {
+      "7d": {
+        "all": {
+          "timestral-28m": {
+            "track": {
+              "n": 597,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.05466422103905368,
+              "mae": null,
+              "coverage80": 0.7738693467336684,
+              "width80": null,
+              "coverage90": 0.8860971524288107,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 198,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.05190627204042231,
+              "mae": 999.1120260219382,
+              "coverage80": 0.8333333333333334,
+              "width80": 3262.540658045297,
+              "coverage90": 0.9141414141414141,
+              "width90": 4510.93284159959
+            },
+            "target:mrr_proxy_usd": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.001967902429826151,
+              "mae": 830.7175,
+              "coverage80": 0.74,
+              "width80": 2596.43671875,
+              "coverage90": 0.895,
+              "width90": 3414.250625
+            },
+            "target:tickets_total": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.11011848864691258,
+              "mae": 69.67189447604233,
+              "coverage80": 0.7487437185929648,
+              "width80": 167.27186178082798,
+              "coverage90": 0.8492462311557789,
+              "width90": 241.7615820343171
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 597,
+              "conclusive": true,
+              "excluded": 12,
+              "wql": 0.055422667741480476,
+              "mae": null,
+              "coverage80": 0.7839195979899497,
+              "width80": null,
+              "coverage90": 0.88107202680067,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 198,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.051593579632523236,
+              "mae": 994.3700407394255,
+              "coverage80": 0.8484848484848485,
+              "width80": 3296.6936133798927,
+              "coverage90": 0.9141414141414141,
+              "width90": 4516.681492660985
+            },
+            "target:mrr_proxy_usd": {
+              "n": 200,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.001966025584121721,
+              "mae": 830.31703125,
+              "coverage80": 0.735,
+              "width80": 2558.9146875,
+              "coverage90": 0.885,
+              "width90": 3376.93296875
+            },
+            "target:tickets_total": {
+              "n": 199,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.11270839800779649,
+              "mae": 71.59620221775381,
+              "coverage80": 0.7688442211055276,
+              "width80": 172.14426640649538,
+              "coverage90": 0.8442211055276382,
+              "width90": 247.80117399129435
+            }
+          }
+        },
+        "ordinary": {
+          "timestral-28m": {
+            "track": {
+              "n": 517,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.04517330195177668,
+              "mae": null,
+              "coverage80": 0.8027079303675049,
+              "width80": null,
+              "coverage90": 0.9129593810444874,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.04790547200427347,
+              "mae": 863.7395976105629,
+              "coverage80": 0.8654970760233918,
+              "width80": 3146.6530262015717,
+              "coverage90": 0.935672514619883,
+              "width90": 4367.560886673063
+            },
+            "target:mrr_proxy_usd": {
+              "n": 173,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.0018685155658029892,
+              "mae": 804.0081286127167,
+              "coverage80": 0.7514450867052023,
+              "width80": 2599.5341401734104,
+              "coverage90": 0.9190751445086706,
+              "width90": 3417.6226517341042
+            },
+            "target:tickets_total": {
+              "n": 173,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.08574591828525356,
+              "mae": 51.00449331647399,
+              "coverage80": 0.791907514450867,
+              "width80": 160.15474546575823,
+              "coverage90": 0.884393063583815,
+              "width90": 232.63575506485955
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 517,
+              "conclusive": true,
+              "excluded": 11,
+              "wql": 0.046390215682619036,
+              "mae": null,
+              "coverage80": 0.8123791102514507,
+              "width80": null,
+              "coverage90": 0.9052224371373307,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 171,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.04804955259907049,
+              "mae": 866.7096468384503,
+              "coverage80": 0.8771929824561403,
+              "width80": 3190.0133777640717,
+              "coverage90": 0.935672514619883,
+              "width90": 4384.906843932748
+            },
+            "target:mrr_proxy_usd": {
+              "n": 173,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.0018685756092113295,
+              "mae": 804.5760476878613,
+              "coverage80": 0.7456647398843931,
+              "width80": 2561.6746748554915,
+              "coverage90": 0.9075144508670521,
+              "width90": 3379.9608020231212
+            },
+            "target:tickets_total": {
+              "n": 173,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.0892525188395753,
+              "mae": 53.08343655801233,
+              "coverage80": 0.815028901734104,
+              "width80": 165.60286443633152,
+              "coverage90": 0.8728323699421965,
+              "width90": 239.42060719749142
+            }
+          }
+        },
+        "shock": {
+          "timestral-28m": {
+            "track": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.16079917785973666,
+              "mae": null,
+              "coverage80": 0.47619047619047616,
+              "width80": null,
+              "coverage90": 0.5714285714285714,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.061403172829893576,
+              "mae": 1432.7735770089287,
+              "coverage80": 0.5714285714285714,
+              "width80": 3008.0071149553573,
+              "coverage90": 0.8571428571428571,
+              "width90": 4204.509068080357
+            },
+            "target:mrr_proxy_usd": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0013374077554110608,
+              "mae": 427.7544642857143,
+              "coverage80": 0.8571428571428571,
+              "width80": 2613.839285714286,
+              "coverage90": 0.8571428571428571,
+              "width90": 3425.5803571428573
+            },
+            "target:tickets_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4196569529939053,
+              "mae": 408.09681483677457,
+              "coverage80": 0.0,
+              "width80": 134.6268310546875,
+              "coverage90": 0.0,
+              "width90": 198.6896732875279
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.1589443203513374,
+              "mae": null,
+              "coverage80": 0.5714285714285714,
+              "width80": null,
+              "coverage90": 0.5714285714285714,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.05833538169057051,
+              "mae": 1374.6563197544642,
+              "coverage80": 0.8571428571428571,
+              "width80": 3100.8143136160716,
+              "coverage90": 0.8571428571428571,
+              "width90": 4289.860212053572
+            },
+            "target:mrr_proxy_usd": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0013310343229470652,
+              "mae": 422.6205357142857,
+              "coverage80": 0.8571428571428571,
+              "width80": 2595.6651785714284,
+              "coverage90": 0.8571428571428571,
+              "width90": 3415.8258928571427
+            },
+            "target:tickets_total": {
+              "n": 7,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4171665450404946,
+              "mae": 407.98995535714283,
+              "coverage80": 0.0,
+              "width80": 138.06671360560827,
+              "coverage90": 0.0,
+              "width90": 202.87134660993303
+            }
+          }
+        },
+        "known_event": {
+          "timestral-28m": {
+            "track": {
+              "n": 62,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.07456791974018127,
+              "mae": null,
+              "coverage80": 0.6290322580645161,
+              "width80": null,
+              "coverage90": 0.7580645161290323,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.072686097321726,
+              "mae": 1989.545433407738,
+              "coverage80": 0.6666666666666666,
+              "width80": 4332.114908854167,
+              "coverage90": 0.7619047619047619,
+              "width90": 5831.630068824405
+            },
+            "target:mrr_proxy_usd": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0029538057093210376,
+              "mae": 1168.950892857143,
+              "coverage80": 0.6190476190476191,
+              "width80": 2565.721726190476,
+              "coverage90": 0.7142857142857143,
+              "width90": 3382.6116071428573
+            },
+            "target:tickets_total": {
+              "n": 20,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.1480638561894968,
+              "mae": 146.25735473632812,
+              "coverage80": 0.6,
+              "width80": 242.63275146484375,
+              "coverage90": 0.8,
+              "width90": 338.672509765625
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 62,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.07340376166286758,
+              "mae": null,
+              "coverage80": 0.6129032258064516,
+              "width80": null,
+              "coverage90": 0.7741935483870968,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0702411188301576,
+              "mae": 1933.6566685267858,
+              "coverage80": 0.6190476190476191,
+              "width80": 4275.137648809524,
+              "coverage90": 0.7619047619047619,
+              "width90": 5720.944289434524
+            },
+            "target:mrr_proxy_usd": {
+              "n": 21,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0029382413493671666,
+              "mae": 1162.922619047619,
+              "coverage80": 0.6190476190476191,
+              "width80": 2525.3601190476193,
+              "coverage90": 0.7142857142857143,
+              "width90": 3340.125
+            },
+            "target:tickets_total": {
+              "n": 20,
+              "conclusive": false,
+              "excluded": 1,
+              "wql": 0.14703192480907798,
+              "mae": 147.3810791015625,
+              "coverage80": 0.6,
+              "width80": 243.34154357910157,
+              "coverage90": 0.85,
+              "width90": 339.35557250976564
+            }
+          }
+        },
+        "known_event_week": {
+          "timestral-28m": {
+            "track": {
+              "n": 390,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.06431586178396152,
+              "mae": null,
+              "coverage80": 0.7384615384615385,
+              "width80": null,
+              "coverage90": 0.8589743589743589,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.05795678969929949,
+              "mae": 1138.8288744549418,
+              "coverage80": 0.7984496124031008,
+              "width80": 3292.2263921693316,
+              "coverage90": 0.8992248062015504,
+              "width90": 4562.787537094235
+            },
+            "target:mrr_proxy_usd": {
+              "n": 132,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.0020768897280912355,
+              "mae": 876.9460227272727,
+              "coverage80": 0.7272727272727273,
+              "width80": 2586.371212121212,
+              "coverage90": 0.8636363636363636,
+              "width90": 3402.167850378788
+            },
+            "target:tickets_total": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.13291390592449384,
+              "mae": 86.44546839987585,
+              "coverage80": 0.689922480620155,
+              "width80": 178.63034081274225,
+              "coverage90": 0.813953488372093,
+              "width90": 258.4918120628179
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 390,
+              "conclusive": true,
+              "excluded": 9,
+              "wql": 0.0652038445470736,
+              "mae": null,
+              "coverage80": 0.7461538461538462,
+              "width80": null,
+              "coverage90": 0.8538461538461538,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.0574967488343384,
+              "mae": 1129.0555997153585,
+              "coverage80": 0.813953488372093,
+              "width80": 3315.27980408188,
+              "coverage90": 0.8992248062015504,
+              "width90": 4552.381192466085
+            },
+            "target:mrr_proxy_usd": {
+              "n": 132,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.0020768842352597897,
+              "mae": 877.0883049242424,
+              "coverage80": 0.7196969696969697,
+              "width80": 2553.5298295454545,
+              "coverage90": 0.8560606060606061,
+              "width90": 3369.667850378788
+            },
+            "target:tickets_total": {
+              "n": 129,
+              "conclusive": true,
+              "excluded": 4,
+              "wql": 0.13603790057162266,
+              "mae": 88.88177194521408,
+              "coverage80": 0.7054263565891473,
+              "width80": 182.79485386101774,
+              "coverage90": 0.8062015503875969,
+              "width90": 263.9242940503498
+            }
+          }
+        }
+      },
+      "14d": {
+        "all": {
+          "timestral-28m": {
+            "track": {
+              "n": 1195,
+              "conclusive": true,
+              "excluded": 23,
+              "wql": 0.05352198020039794,
+              "mae": null,
+              "coverage80": 0.7841004184100419,
+              "width80": null,
+              "coverage90": 0.8920502092050209,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 396,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.05181881970591477,
+              "mae": 991.861631451231,
+              "coverage80": 0.8333333333333334,
+              "width80": 3333.7512539950285,
+              "coverage90": 0.9191919191919192,
+              "width90": 4621.737164121686
+            },
+            "target:mrr_proxy_usd": {
+              "n": 400,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.001969146647129964,
+              "mae": 838.433671875,
+              "coverage80": 0.7625,
+              "width80": 2652.8828125,
+              "coverage90": 0.905,
+              "width90": 3481.322265625
+            },
+            "target:tickets_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10677797424814907,
+              "mae": 67.91096546297383,
+              "coverage80": 0.7568922305764411,
+              "width80": 172.89763452056656,
+              "coverage90": 0.8521303258145363,
+              "width90": 251.11774159672865
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 1195,
+              "conclusive": true,
+              "excluded": 23,
+              "wql": 0.05426088585530523,
+              "mae": null,
+              "coverage80": 0.7949790794979079,
+              "width80": null,
+              "coverage90": 0.8903765690376569,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 396,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.051539139571125825,
+              "mae": 987.656069977115,
+              "coverage80": 0.8560606060606061,
+              "width80": 3359.3659446022725,
+              "coverage90": 0.9242424242424242,
+              "width90": 4611.939114040799
+            },
+            "target:mrr_proxy_usd": {
+              "n": 400,
+              "conclusive": true,
+              "excluded": 6,
+              "wql": 0.001963268541734198,
+              "mae": 835.414375,
+              "coverage80": 0.7575,
+              "width80": 2623.04890625,
+              "coverage90": 0.8975,
+              "width90": 3450.7846875
+            },
+            "target:tickets_total": {
+              "n": 399,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.10928024945305569,
+              "mae": 69.62022629357818,
+              "coverage80": 0.7719298245614035,
+              "width80": 179.0553699388241,
+              "coverage90": 0.849624060150376,
+              "width90": 258.8924571254797
+            }
+          }
+        },
+        "ordinary": {
+          "timestral-28m": {
+            "track": {
+              "n": 1036,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.04361535816828165,
+              "mae": null,
+              "coverage80": 0.8117760617760618,
+              "width80": null,
+              "coverage90": 0.916988416988417,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 342,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.04801305301587102,
+              "mae": 854.7607079221491,
+              "coverage80": 0.8625730994152047,
+              "width80": 3223.133357890168,
+              "coverage90": 0.9327485380116959,
+              "width90": 4479.732780233461
+            },
+            "target:mrr_proxy_usd": {
+              "n": 347,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.001884680440265902,
+              "mae": 815.8627521613832,
+              "coverage80": 0.7723342939481268,
+              "width80": 2657.01909221902,
+              "coverage90": 0.9250720461095101,
+              "width90": 3486.9836095100864
+            },
+            "target:tickets_total": {
+              "n": 347,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.08094834104870803,
+              "mae": 48.601295581125044,
+              "coverage80": 0.8011527377521613,
+              "width80": 166.12444184492918,
+              "coverage90": 0.8933717579250721,
+              "width90": 242.06929952747885
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 1036,
+              "conclusive": true,
+              "excluded": 20,
+              "wql": 0.04472565149908505,
+              "mae": null,
+              "coverage80": 0.8204633204633205,
+              "width80": null,
+              "coverage90": 0.9140926640926641,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 342,
+              "conclusive": true,
+              "excluded": 10,
+              "wql": 0.048181538637723245,
+              "mae": 858.6285864400585,
+              "coverage80": 0.8771929824561403,
+              "width80": 3258.1905781706873,
+              "coverage90": 0.935672514619883,
+              "width90": 4483.031425609924
+            },
+            "target:mrr_proxy_usd": {
+              "n": 347,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.0018803645958603765,
+              "mae": 813.5395353025937,
+              "coverage80": 0.7665706051873199,
+              "width80": 2627.020172910663,
+              "coverage90": 0.9193083573487032,
+              "width90": 3456.124099423631
+            },
+            "target:tickets_total": {
+              "n": 347,
+              "conclusive": true,
+              "excluded": 5,
+              "wql": 0.08411505126367151,
+              "mae": 50.30592073555982,
+              "coverage80": 0.8184438040345822,
+              "width80": 172.52391830576255,
+              "coverage90": 0.8876080691642652,
+              "width90": 250.23786209502205
+            }
+          }
+        },
+        "shock": {
+          "timestral-28m": {
+            "track": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.156066394555261,
+              "mae": null,
+              "coverage80": 0.5476190476190477,
+              "width80": null,
+              "coverage90": 0.5952380952380952,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.05559520443582247,
+              "mae": 1319.9535435267858,
+              "coverage80": 0.7857142857142857,
+              "width80": 3194.3257184709823,
+              "coverage90": 0.9285714285714286,
+              "width90": 4445.96759905134
+            },
+            "target:mrr_proxy_usd": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0013548459128290486,
+              "mae": 442.50892857142856,
+              "coverage80": 0.8571428571428571,
+              "width80": 2645.2522321428573,
+              "coverage90": 0.8571428571428571,
+              "width90": 3454.4821428571427
+            },
+            "target:tickets_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4112491333171315,
+              "mae": 403.2893306187221,
+              "coverage80": 0.0,
+              "width80": 144.0057155064174,
+              "coverage90": 0.0,
+              "width90": 211.13117871965682
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.15499864277775752,
+              "mae": null,
+              "coverage80": 0.5952380952380952,
+              "width80": null,
+              "coverage90": 0.5952380952380952,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.05375362846609855,
+              "mae": 1280.2371651785713,
+              "coverage80": 0.9285714285714286,
+              "width80": 3205.8104073660716,
+              "coverage90": 0.9285714285714286,
+              "width90": 4425.139229910715
+            },
+            "target:mrr_proxy_usd": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.0013425178196148082,
+              "mae": 432.00223214285717,
+              "coverage80": 0.8571428571428571,
+              "width80": 2635.3571428571427,
+              "coverage90": 0.8571428571428571,
+              "width90": 3451.1428571428573
+            },
+            "target:tickets_total": {
+              "n": 14,
+              "conclusive": false,
+              "excluded": 0,
+              "wql": 0.4098997820475592,
+              "mae": 403.2719203404018,
+              "coverage80": 0.0,
+              "width80": 146.7597710745675,
+              "coverage90": 0.0,
+              "width90": 214.2597154889788
+            }
+          }
+        },
+        "known_event": {
+          "timestral-28m": {
+            "track": {
+              "n": 123,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.07680032705714455,
+              "mae": null,
+              "coverage80": 0.6260162601626016,
+              "width80": null,
+              "coverage90": 0.7723577235772358,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.07278403466901544,
+              "mae": 2025.9501023065477,
+              "coverage80": 0.6190476190476191,
+              "width80": 4329.966750372024,
+              "coverage90": 0.8095238095238095,
+              "width90": 5899.671781994048
+            },
+            "target:mrr_proxy_usd": {
+              "n": 41,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.002848553502891804,
+              "mae": 1145.8231707317073,
+              "coverage80": 0.6585365853658537,
+              "width80": 2618.9725609756097,
+              "coverage90": 0.7560975609756098,
+              "width90": 3439.5221036585367
+            },
+            "target:tickets_total": {
+              "n": 40,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.15476839299952644,
+              "mae": 151.43865051269532,
+              "coverage80": 0.6,
+              "width80": 244.07003326416014,
+              "coverage90": 0.75,
+              "width90": 346.5832405090332
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 123,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.07598750328023114,
+              "mae": null,
+              "coverage80": 0.6422764227642277,
+              "width80": null,
+              "coverage90": 0.7804878048780488,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 42,
+              "conclusive": true,
+              "excluded": 0,
+              "wql": 0.07025562407862798,
+              "mae": 1965.779761904762,
+              "coverage80": 0.6666666666666666,
+              "width80": 4280.693173363095,
+              "coverage90": 0.8333333333333334,
+              "width90": 5783.575823102678
+            },
+            "target:mrr_proxy_usd": {
+              "n": 41,
+              "conclusive": true,
+              "excluded": 1,
+              "wql": 0.002832741158034113,
+              "mae": 1140.439786585366,
+              "coverage80": 0.6585365853658537,
+              "width80": 2584.4923780487807,
+              "coverage90": 0.7317073170731707,
+              "width90": 3403.5853658536585
+            },
+            "target:tickets_total": {
+              "n": 40,
+              "conclusive": true,
+              "excluded": 2,
+              "wql": 0.15487414460403132,
+              "mae": 153.73362731933594,
+              "coverage80": 0.6,
+              "width80": 249.30177154541016,
+              "coverage90": 0.775,
+              "width90": 352.5365585327148
+            }
+          }
+        },
+        "known_event_week": {
+          "timestral-28m": {
+            "track": {
+              "n": 780,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.06198072836978873,
+              "mae": null,
+              "coverage80": 0.7487179487179487,
+              "width80": null,
+              "coverage90": 0.8705128205128205,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.057463286063563185,
+              "mae": 1129.9694142896076,
+              "coverage80": 0.7984496124031008,
+              "width80": 3327.8648937136627,
+              "coverage90": 0.9108527131782945,
+              "width90": 4625.316498985586
+            },
+            "target:mrr_proxy_usd": {
+              "n": 263,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.0020904962766792384,
+              "mae": 887.2038973384031,
+              "coverage80": 0.7414448669201521,
+              "width80": 2645.9081511406844,
+              "coverage90": 0.8783269961977186,
+              "width90": 3472.2769724334603
+            },
+            "target:tickets_total": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.12638840276912378,
+              "mae": 82.48042639065893,
+              "coverage80": 0.7065637065637066,
+              "width80": 180.73456558757766,
+              "coverage90": 0.8223938223938224,
+              "width90": 262.48462803667576
+            }
+          },
+          "timestral-28m-no-future": {
+            "track": {
+              "n": 780,
+              "conclusive": true,
+              "excluded": 18,
+              "wql": 0.06281990900876033,
+              "mae": null,
+              "coverage80": 0.7602564102564102,
+              "width80": null,
+              "coverage90": 0.867948717948718,
+              "width90": null
+            },
+            "target:active_users": {
+              "n": 258,
+              "conclusive": true,
+              "excluded": 8,
+              "wql": 0.05689774366058572,
+              "mae": 1120.5417669725048,
+              "coverage80": 0.8294573643410853,
+              "width80": 3339.6675221051355,
+              "coverage90": 0.9147286821705426,
+              "width90": 4594.385851956153
+            },
+            "target:mrr_proxy_usd": {
+              "n": 263,
+              "conclusive": true,
+              "excluded": 3,
+              "wql": 0.0020876718287812257,
+              "mae": 885.1713403041825,
+              "coverage80": 0.7338403041825095,
+              "width80": 2617.6068203422055,
+              "coverage90": 0.870722433460076,
+              "width90": 3442.965066539924
+            },
+            "target:tickets_total": {
+              "n": 259,
+              "conclusive": true,
+              "excluded": 7,
+              "wql": 0.12947431153691405,
+              "mae": 84.71735620682765,
+              "coverage80": 0.7181467181467182,
+              "width80": 186.9768094685087,
+              "coverage90": 0.8185328185328186,
+              "width90": 270.883768972743
+            }
+          }
+        }
+      }
+    }
+  }
+}
