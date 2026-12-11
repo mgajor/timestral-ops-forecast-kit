@@ -37,3 +37,11 @@ For each milestone, record the steps to reproduce it, link the resulting artifac
 **Operating rule:** Routine advice uses raw quantiles. Announced major rollouts and fresh abnormal signals request human review; affected dates retain modeled demand but suppress recommended shifts. A fallback can describe history only. None of these workflows automatically changes staffing or contacts a CRM.
 
 **Verified:** All 26 tests passed with offline 5M smoke enabled, including real stdio tools and HTTP demos. The live default 28M service returned Support intervals and a 14-day RevOps comparison; the Support demo also ran through the browser's Swagger UI. A real 5M request returned 1,025 leads across Timestral decode blocks. The Dockerfile is supplied, but the image was not built locally because the Docker daemon was unavailable.
+
+## M4 — Public handover and build-in-public series
+
+1. Follow the [README quickstart](README.md#run-on-cpu) from a clean clone to reproduce the Tuesday staffing decision. The README links the M2 backtest and the later staffing replay so neither is confused with the single-week demo.
+2. Use the [implementation guide](implementation-guide.md) for discovery, data ownership and mapping, UAT, shadow rollout, and operator sign-off. Use the [service runbook](service-guide.md) for the HTTP and MCP commands.
+3. Review the [captured workflow](reports/m4-workflow-demo.json): default CPU staffing, the paired RevOps comparison, a successful MCP call, a history-only fallback, and a typed stale-data rejection. The [five LinkedIn drafts](build-in-public.md) link directly to their evidence. They are published here as drafts, not posted to LinkedIn.
+
+**Verified:** The CPU quickstart ran from a clean GitHub clone with a fresh locked environment and cached 28M weights. Live HTTP and MCP returned matching Support plans; the documented fallback and stale requests reproduced the captured outcomes. The Docker daemon was unavailable, so the container build remains unverified.

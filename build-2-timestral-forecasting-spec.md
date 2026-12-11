@@ -2,9 +2,9 @@
 
 **The idea in one line:** Build a release-week support planning kit, test when its recommendations are worth acting on, and reuse the same forecasting workflow for SaaS revenue and usage planning.
 
-**Status:** Spec only; implementation starts at M1.
+**Status:** The local kit, evaluation, and public handover are available. See [Milestones](MILESTONES.md) for verification and the [build-in-public series](build-in-public.md) for ready-to-post LinkedIn drafts.
 
-**Repo name (proposed):** `timestral-ops-forecast-kit`
+**Repo:** [`timestral-ops-forecast-kit`](https://github.com/mgajor/timestral-ops-forecast-kit)
 **Public from day one:** Yes. This is the shareable build spec. Keep employer names, compensation targets, and identifiable work history in a private career brief outside this repo.
 
 ---

@@ -8,21 +8,28 @@ This demo runs Timestral-28M on CPU, forecasts tickets, chats, and calls togethe
 
 ![Synthetic support forecast with prediction intervals and release-day p80 compared with scheduled capacity and one extra shift](reports/m1-support-release.png)
 
-All data is synthetic. The chart shows one modeled week, **not** evidence of accuracy, calibration, or a causal release effect. The scenario assumes the release ships as planned and excludes unplanned outages. For the evaluation across many origins, see the [backtest and CPU tradeoffs](reports/baseline.md) and [known-event ablation](reports/ablation-known-future.md).
+All data is synthetic. The chart is one modeled week, not evidence of accuracy or the causal effect of a release. The service compares an explicit ship-vs-delay plan in RevOps and withholds shift recommendations on dates flagged for human review.
 
-See [Milestones](MILESTONES.md) for reproducible steps, artifacts, and verification by release.
+## What the backtest found
+
+- **Support:** Across 29 weekly origins, Timestral 5M scored **0.100 vs. 0.145** for seasonal naive on 14-day weighted quantile loss (lower is better). It was also the fastest checkpoint on the recorded CPU probe.
+- **RevOps:** 209M led on the joint-input task (**0.050 vs. 0.078** for seasonal naive), but took about 17× as long as 5M on that same Support CPU probe. The returned intervals are per series and date, not a joint probability.
+- **When not to trust it:** All three checkpoints missed every scored Support channel-total observation with their nominal 90% bands during one injected shock week. A separate replay found that routine p80 recalibration did not lower the modeled staffing cost, while earlier telemetry sometimes helped route incidents to review. No automatic staffing changes or live-data accuracy claim.
+
+[Backtest and CPU tradeoffs](reports/baseline.md) · [Known-event ablation](reports/ablation-known-future.md) · [Staffing replay](reports/staffing-study.md) · [Methodology](methodology.md)
 
 ## Run on CPU
 
 With [uv](https://docs.astral.sh/uv/) installed, from the checkout root on Apple Silicon macOS or Linux x86-64:
 
 ```sh
+git clone https://github.com/mgajor/timestral-ops-forecast-kit.git
+cd timestral-ops-forecast-kit
 uv sync --locked
-source .venv/bin/activate
-python -m data.generate && python -m service.forecast --track support
+uv run --locked python -m service.forecast --track support
 ```
 
-The first sync downloads the locked dependencies; the first forecast downloads the pinned [Timestral-28M checkpoint](https://huggingface.co/mistralai/Timestral-28M/tree/49b26409ac87b5935539a5d8ffe7f397b720db47) (~111 MB) to the Hugging Face cache. Weights are not included. After caching, set `HF_HUB_OFFLINE=1` to run inference without network access. The forecast defaults to seven days; pass `--horizon 14 --chart reports/support-14d.png` for the longer view without overwriting the default chart.
+The generated inputs are included; `uv run --locked python -m data.generate` regenerates them. The first sync downloads the locked dependencies and may install Python 3.12; the first forecast downloads the [pinned 28M checkpoint](https://huggingface.co/mistralai/Timestral-28M/tree/49b26409ac87b5935539a5d8ffe7f397b720db47) (~111 MB) to the Hugging Face cache. Weights are not included. After caching, set `HF_HUB_OFFLINE=1` to run inference without network access. The default horizon is seven days; use `--horizon 14 --chart reports/support-14d.png` to keep the longer chart separate.
 
 The planning percentile, handling time, productive minutes, and scheduled staffing are in [`data/config.yaml`](data/config.yaml). The example uses p80, six productive hours per shift, and dedicated queues. One ticket shift at 12 minutes per contact adds 30 tickets of modeled daily capacity. p80 is a policy input, not a universal staffing recommendation.
 
@@ -32,9 +39,9 @@ Start the HTTP service with `uv run --locked uvicorn service.api:app --host 127.
 
 ## Reproduce the backtest
 
-After the setup above, run `python -m eval.backtest` to regenerate the reference reports. On the first run, the three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate. See the [methodology](methodology.md) for what the scores measure and what they cannot establish.
+After setup, run `uv run --locked python -m eval.backtest` to regenerate the reference reports. The three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate.
 
-The [pre-M3 staffing study](reports/staffing-study.md) tests whether calibrating p80 saves staffing capacity and whether earlier telemetry improves escalation. Its [synthetic replay data and decisions](reports/staffing-data/) are separate from the M2 reference inputs. Reproduce with `python -m eval.staffing_study`.
+Run `uv run --locked python -m eval.staffing_study` to reproduce the [staffing replay](reports/staffing-study.md). Its [input CSVs and decisions](reports/staffing-data/) are separate from the M2 reference inputs.
 
 ## Synthetic data
 
@@ -45,3 +52,9 @@ The [pre-M3 staffing study](reports/staffing-study.md) tests whether calibrating
 | `data/event_calendar.csv` | Scheduled events and revisions with effective dates and UTC `known_as_of` timestamps. The forecast reads the latest version available at its origin, not the final calendar. |
 
 The generator models weekday and seasonal patterns, holidays, planned events, outliers, and missing observations. Blank cells are missing, not zero. The aggregate and tier feeds have independent gaps; a present total is not imputed from missing segments. A November holdout shock is recorded in the config; the unexpected extra demand is not supplied as a future input. The October demo forecasts only from history available at the stated origin.
+
+## Handover and release notes
+
+- [Implementation guide](implementation-guide.md): source mapping, acceptance checks, shadow rollout, and who decides when a forecast is flagged.
+- [Milestones](MILESTONES.md): reproduction steps, artifacts, and verification for M1–M4.
+- [Build-in-public series](build-in-public.md): five posts with links to the evidence behind each claim.

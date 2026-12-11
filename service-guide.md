@@ -54,6 +54,19 @@ Use the closing daily snapshot by default. For an earlier snapshot on the same U
 | Fewer than 30 resolved errors at any target/lead for fallback bands | Return p50 only and `intervals_unavailable`. Do not infer a higher staffing percentile. |
 | High-risk rollout or observed anomaly | Review warning, flags, and modeled demand retained; actionable shift counts suppressed on affected days. |
 
+Reproduce the captured fallback and stale cases from the repo root while the local API is running (`jq` required):
+
+```sh
+jq '.mcp.history_only_tool.arguments.payload' reports/m4-workflow-demo.json |
+  curl -sS -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8000/forecast |
+  jq '{method, quantile_levels, scenario_supported}'
+jq '.mcp.stale_tool.arguments.payload' reports/m4-workflow-demo.json |
+  curl -sS -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8000/forecast |
+  jq '.error'
+```
+
+Expect `seasonal_naive` with `[0.5]` and `scenario_supported: false` for the first, and `stale_data` with no forecast for the second. For stdio, pass the `arguments` object under the corresponding key in the [capture](reports/m4-workflow-demo.json) to the named tool.
+
 ## Container (Linux x86-64 CPU)
 
 ```sh

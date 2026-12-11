@@ -1,0 +1,244 @@
+{
+  "scope": "Synthetic inputs; selected fields from real local HTTP and MCP runs. Not live accuracy or causal evidence.",
+  "checkpoint": {
+    "id": "mistralai/Timestral-28M",
+    "revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "device": "cpu"
+  },
+  "http_support": {
+    "path": "/demo/support?horizon=7",
+    "as_of": "2026-10-26",
+    "scenario": "Ship on 2026-10-27",
+    "tuesday": {
+      "date": "2026-10-27",
+      "status": "recommended",
+      "queues": [
+        {
+          "channel": "tickets",
+          "scheduled_shifts": 19,
+          "scheduled_capacity": 570.0,
+          "median_demand": 568.48193359375,
+          "prediction_intervals": {
+            "central_80": [
+              484.50665283203125,
+              708.948974609375
+            ],
+            "central_90": [
+              453.2147216796875,
+              765.2838745117188
+            ]
+          },
+          "modeled_shifts_by_percentile": {
+            "p50": 19,
+            "p80": 22,
+            "p90": 24
+          },
+          "recommended_shifts": 22,
+          "additional_shifts": 3,
+          "modeled_gap_contacts": 80.18878173828125,
+          "one_extra_shift_capacity": 30.0,
+          "modeled_gap_after_one_shift": 50.18878173828125,
+          "p90_exceeds_capacity": true
+        },
+        {
+          "channel": "chats",
+          "scheduled_shifts": 7,
+          "scheduled_capacity": 280.0,
+          "median_demand": 269.4871826171875,
+          "prediction_intervals": {
+            "central_80": [
+              229.46945190429688,
+              322.5545349121094
+            ],
+            "central_90": [
+              215.86407470703125,
+              341.72802734375
+            ]
+          },
+          "modeled_shifts_by_percentile": {
+            "p50": 7,
+            "p80": 8,
+            "p90": 9
+          },
+          "recommended_shifts": 8,
+          "additional_shifts": 1,
+          "modeled_gap_contacts": 21.929534912109375,
+          "one_extra_shift_capacity": 40.0,
+          "modeled_gap_after_one_shift": 0,
+          "p90_exceeds_capacity": true
+        },
+        {
+          "channel": "calls",
+          "scheduled_shifts": 6,
+          "scheduled_capacity": 144.0,
+          "median_demand": 140.44300842285156,
+          "prediction_intervals": {
+            "central_80": [
+              117.84825134277344,
+              166.9268798828125
+            ],
+            "central_90": [
+              109.39297485351562,
+              177.37646484375
+            ]
+          },
+          "modeled_shifts_by_percentile": {
+            "p50": 6,
+            "p80": 7,
+            "p90": 7
+          },
+          "recommended_shifts": 7,
+          "additional_shifts": 1,
+          "modeled_gap_contacts": 12.42578125,
+          "one_extra_shift_capacity": 24.0,
+          "modeled_gap_after_one_shift": 0,
+          "p90_exceeds_capacity": true
+        }
+      ]
+    }
+  },
+  "http_revops": {
+    "path": "/demo/revops?horizon=14",
+    "as_of": "2026-10-26",
+    "ship": "Ship on 2026-10-27",
+    "delay": "Delay to 2026-11-03",
+    "status": "modeled_comparison",
+    "tickets_per_day_capacity": 570.0,
+    "summary": "The largest modeled difference in median ticket load is on 2026-10-27 (delay minus ship: -1.3 tickets). The capacity gaps compare ticket p90 with scheduled capacity, not with usage p90.",
+    "first_tuesday_central_90_intervals": {
+      "ship": {
+        "active_users": [13589.8671875, 19661.6875],
+        "mrr_proxy_usd": [290566.8125, 293980.875],
+        "tickets_total": [456.94268798828125, 779.0335693359375]
+      },
+      "delay": {
+        "active_users": [13588.041015625, 19666.94140625],
+        "mrr_proxy_usd": [290574.3125, 293990.0625],
+        "tickets_total": [454.9566650390625, 778.0072631835938]
+      }
+    },
+    "release_dates": [
+      {
+        "date": "2026-10-27",
+        "delay_minus_ship_ticket_median": -1.30987548828125,
+        "ship_p90_capacity_gap": 149.14306640625,
+        "delay_p90_capacity_gap": 147.96160888671875
+      },
+      {
+        "date": "2026-11-03",
+        "delay_minus_ship_ticket_median": 0.682373046875,
+        "ship_p90_capacity_gap": 117.61279296875,
+        "delay_p90_capacity_gap": 119.26385498046875
+      }
+    ]
+  },
+  "mcp": {
+    "support_tool": {
+      "tool": "forecast_support_volume",
+      "arguments": {
+        "horizon": 7
+      },
+      "isError": false,
+      "method": "timestral",
+      "staffing_status": "recommended"
+    },
+    "history_only_tool": {
+      "tool": "forecast",
+      "arguments": {
+        "payload": {
+          "as_of": "2026-10-26",
+          "dates": [
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25",
+            "2026-10-26"
+          ],
+          "context": [
+            36,
+            37,
+            32,
+            40,
+            21,
+            19,
+            43
+          ],
+          "horizon": 7,
+          "scenario": "Tuesday release"
+        }
+      },
+      "isError": false,
+      "result": {
+        "method": "seasonal_naive",
+        "quantile_levels": [
+          0.5
+        ],
+        "scenario_supported": false,
+        "warnings": [
+          {
+            "code": "short_context",
+            "message": "Timestral requires 32 observed days per target."
+          },
+          {
+            "code": "missing_required_covariates",
+            "message": "Known-future covariates must cover every forecast date; missing is not zero."
+          },
+          {
+            "code": "missing_optional_covariates",
+            "message": "Past covariate rows must contain observations."
+          },
+          {
+            "code": "history_only",
+            "message": "Seasonal naive uses history only; it cannot answer a release scenario."
+          },
+          {
+            "code": "intervals_unavailable",
+            "message": "Too few resolved errors for comparable prediction bands."
+          },
+          {
+            "code": "unplanned_shocks_excluded",
+            "message": "Forecasts do not anticipate unobserved incidents; review unusual weeks."
+          }
+        ]
+      }
+    },
+    "stale_tool": {
+      "tool": "forecast",
+      "arguments": {
+        "payload": {
+          "as_of": "2026-10-26",
+          "dates": [
+            "2026-10-20",
+            "2026-10-21",
+            "2026-10-22",
+            "2026-10-23",
+            "2026-10-24",
+            "2026-10-25",
+            "2026-10-26"
+          ],
+          "context": [
+            36,
+            37,
+            32,
+            40,
+            null,
+            null,
+            null
+          ],
+          "horizon": 7,
+          "scenario": "Tuesday release"
+        }
+      },
+      "isError": true,
+      "result": {
+        "error": {
+          "code": "stale_data",
+          "message": "No recent observation for batch 1: target_1.",
+          "action": "Refresh each target. A newer timestamp or data in another queue does not make it fresh."
+        }
+      }
+    }
+  }
+}
