@@ -1,0 +1,66 @@
+# Support and RevOps describe the same synthetic SaaS business.
+seed: 20261027
+start: 2024-01-01
+days: 1096
+
+shape:
+  weekday: [1.18, 1.10, 1.03, 1.00, 0.94, 0.58, 0.53] # Monday to Sunday
+  annual_amplitude: 0.10
+  annual_growth: 0.12
+  holiday_multiplier: 0.68
+  missing_rate: 0.025
+  segment_missing_rate: 0.035
+  outlier_rate: 0.012
+  outlier_multiplier: 1.55
+
+support:
+  # Typical daily contacts by channel and product tier at the start of the dataset.
+  base:
+    tickets: {free: 135, pro: 190, enterprise: 70}
+    chats: {free: 65, pro: 100, enterprise: 25}
+    calls: {free: 18, pro: 38, enterprise: 45}
+  usage_lag_days: 2
+  usage_sensitivity: 0.45
+  shared_noise: 0.055
+  channel_release_effect: {tickets: 0.40, chats: 0.25, calls: 0.12}
+  promo_effect: 0.12
+  maintenance_effect: 0.18
+
+revops:
+  base_active_users: 12000
+  base_mrr_proxy_usd: 185000
+  usage_noise: 0.06
+  promo_usage_effect: 0.25
+  release_usage_effect: 0.12
+  base_marketing_spend_usd: 1800
+
+# Repeating plans are published before they take effect. Explicit rows can revise a plan
+# under the same ID. known_as_of dates represent noon UTC in the exported calendar.
+calendar:
+  recurring:
+    release: {first: 2024-01-09, every_days: 28, notice_days: 10}
+    promo: {first: 2024-01-17, every_days: 42, notice_days: 14}
+    maintenance: {first: 2024-02-03, every_days: 56, notice_days: 7}
+    renewal: {first: 2024-01-08, every_days: 35, notice_days: 30}
+  plans:
+    - {id: pricing-2025, kind: pricing, effective_date: 2025-06-02, known_as_of: 2025-05-01}
+    - {id: revised-launch, kind: release, effective_date: 2026-09-22, known_as_of: 2026-09-01}
+    - {id: revised-launch, kind: release, effective_date: 2026-09-29, known_as_of: 2026-09-18}
+    - {id: october-demo, kind: release, effective_date: 2026-10-27, known_as_of: 2026-10-16}
+    - {id: november-shock-release, kind: release, effective_date: 2026-11-17, known_as_of: 2026-11-06}
+
+# Only the release is known in advance. The multiplier is never emitted as a covariate.
+shock:
+  start: 2026-11-16
+  days: 7
+  support_multiplier: 1.70
+
+demo:
+  as_of: 2026-10-26
+  release_id: october-demo
+  context_days: 365
+  staffing:
+    planning_quantile: 0.80
+    productive_minutes_per_shift: 360
+    handling_minutes: {tickets: 12, chats: 9, calls: 15}
+    scheduled_staff: {tickets: 19, chats: 7, calls: 6}
