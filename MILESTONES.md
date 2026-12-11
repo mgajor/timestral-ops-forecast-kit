@@ -27,3 +27,13 @@ For each milestone, record the steps to reproduce it, link the resulting artifac
 3. Run `python -m unittest discover -s tests -p 'test_staffing_study.py' -v` for residual cutoffs, alert timing, and shift rounding. The original Support, RevOps, and calendar exports still regenerate byte-for-byte against the M2 reference hashes.
 
 **Observed:** Routine p80 recalibration did not lower the example staffing cost at any tested lead. Adding timely telemetry produced earlier first reviews on four synthetic incident replays and caught one missed by calendar and volume alone; it raised routine review days from 3 to 5 of 354. Carry this distinction into M3: an alert changes who reviews the forecast, not how many shifts the system automatically adds. This is not a comparison with actual human plans.
+
+## M3 — Local HTTP and MCP decision workflows
+
+1. Install the locked dependencies with `uv sync --locked`. Start the [local HTTP service or stdio MCP server](service-guide.md). Check `/health` and `/model-info` to distinguish a cold model from a ready or unavailable one.
+2. Run the Support demo for dated median and 80%/90% bands, a p80-based daily capacity plan, and separate p90 risk flags. Run the RevOps demo to compare shipping on Tuesday with postponing a week, holding other inputs fixed. The scenarios are modeled, not causal.
+3. Exercise the guarded paths with `HF_HUB_OFFLINE=1 TIMESTRAL_SMOKE=1 OMP_NUM_THREADS=4 uv run --locked python -m unittest discover -s tests -p 'test_m3*.py' -v` after caching 5M. The smoke checks cover real inference on HTTP and MCP, common errors across the transports, stale input, checkpoint failure, short history, missing covariates, and signal timing. Use the [runbook](service-guide.md) for Docker and custom input details.
+
+**Operating rule:** Routine advice uses raw quantiles. Announced major rollouts and fresh abnormal signals request human review; affected dates retain modeled demand but suppress recommended shifts. A fallback can describe history only. None of these workflows automatically changes staffing or contacts a CRM.
+
+**Verified:** All 26 tests passed with offline 5M smoke enabled, including real stdio tools and HTTP demos. The live default 28M service returned Support intervals and a 14-day RevOps comparison; the Support demo also ran through the browser's Swagger UI. A real 5M request returned 1,025 leads across Timestral decode blocks. The Dockerfile is supplied, but the image was not built locally because the Docker daemon was unavailable.

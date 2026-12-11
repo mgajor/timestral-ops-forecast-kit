@@ -26,6 +26,10 @@ The first sync downloads the locked dependencies; the first forecast downloads t
 
 The planning percentile, handling time, productive minutes, and scheduled staffing are in [`data/config.yaml`](data/config.yaml). The example uses p80, six productive hours per shift, and dedicated queues. One ticket shift at 12 minutes per contact adds 30 tickets of modeled daily capacity. p80 is a policy input, not a universal staffing recommendation.
 
+## Use the local service or MCP tools
+
+Start the HTTP service with `uv run --locked uvicorn service.api:app --host 127.0.0.1 --port 8000`, then open `/docs` to try the Support staffing and RevOps comparison demos. For a local agent, run `uv run --locked python -m integrations.mcp_server` over stdio. The [M3 runbook](service-guide.md) covers client setup, request shapes, checkpoint downloads, and when the service requests human review instead of recommending shift changes.
+
 ## Reproduce the backtest
 
 After the setup above, run `python -m eval.backtest` to regenerate the reference reports. On the first run, the three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate. See the [methodology](methodology.md) for what the scores measure and what they cannot establish.

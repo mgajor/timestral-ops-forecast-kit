@@ -148,7 +148,7 @@ UAT must cover fresh but short history with and without an eligible fallback, mi
 - Plain-English output names the chosen planning percentile, assumptions, and risk: “At your p80 planning target, add one shift Tuesday. If demand reaches p90, the revised roster would still be short by Y tickets.”
 - Surface forecast date, assumptions, and any fallback limitations in the output itself. If the forecast cannot support a decision, say so rather than silently substituting a number.
 
-### 5. MCP integration — `mcp/`
+### 5. MCP integration — `integrations/`
 - An MCP server exposing the forecaster as tools, e.g. `forecast_support_volume`, `forecast_revops`, `explain_forecast`
 - A client can ask whether a Tuesday release puts support over capacity and get a forecast tied to the scenario inputs, along with intervals, assumptions, and any service warnings. The MCP layer must preserve the same fallback and error semantics as the API.
 - Document local-only use, error responses, and first-run checkpoint download. Do not imply production authentication or multi-tenant deployment.
