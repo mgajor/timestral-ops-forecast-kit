@@ -24,3 +24,9 @@ Methods are compared on matched observed forecast cells. Sparse slices are descr
 ## CPU probe
 
 Each checkpoint gets its own process, the same first Support holdout window, fixed PyTorch threads, warmups, and repeated timed calls. Checkpoint retrieval and cached load are timed separately from warm inference. Peak process RSS includes model loading and the probe, not the full rolling evaluation. Treat workstation latency as a comparison under the recorded setup, not a deployment SLA.
+
+## Staffing decisions and incident review
+
+The [separate staffing replay](reports/staffing-study.md) generates fresh synthetic histories and compares the operator-style weekday rule, raw 5M p80, and a per-queue/lead correction learned only from resolved errors. It measures staffed coverage, idle and uncovered contacts after rounding to whole shifts, and a sample cost ratio of four uncovered to one idle. The correction is not enabled in the service. This loss is not a dollar estimate and does not capture every cost of a staffing decision.
+
+The escalation replay compares calendar and closed-day volume with the same rule plus timestamped synthetic error rates. The signal is deliberately correlated with some synthetic incidents; earlier routing is conditional on information arriving. It does not establish live alert accuracy or improve the forecast mechanically. M3 uses alerts to request human review, not to change shifts. In the RevOps demo, changing the known release date tests model sensitivity while holding history fixed; the result is not a causal estimate or a joint distribution over usage, revenue, and tickets.
