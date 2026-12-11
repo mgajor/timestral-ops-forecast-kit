@@ -45,3 +45,10 @@ For each milestone, record the steps to reproduce it, link the resulting artifac
 3. Review the [captured workflow](reports/m4-workflow-demo.json): default CPU staffing, the paired RevOps comparison, a successful MCP call, a history-only fallback, and a typed stale-data rejection. The [five LinkedIn drafts](build-in-public.md) link directly to their evidence. They are published here as drafts, not posted to LinkedIn.
 
 **Verified:** The CPU quickstart ran from a clean GitHub clone with a fresh locked environment and cached 28M weights. Live HTTP and MCP returned matching Support plans; the documented fallback and stale requests reproduced the captured outcomes. The Docker daemon was unavailable, so the container build remains unverified.
+
+## Follow-up — NYC 311 transfer experiment
+
+1. Use the separate [aggregate snapshot](data/nyc311/daily.csv) and [provenance](data/nyc311/snapshot.json). The original synthetic datasets and M2 reference reports are unchanged.
+2. Run `uv run --locked --group public-data python -m eval.nyc311` to compare the pinned 5M checkpoint, weekday naive, and boosted quantiles. See the [transfer report](reports/nyc311-transfer.md) for the matched holdout, publication-gap assumption, threshold tradeoffs, and verification commands.
+
+**Observed:** On this one post-release holdout, 5M led on quantile loss with 56 and 365 days of history, but its eight-week p80 threshold covered only 70% of forecasts. The scores measure public demand, not human parity or staffing savings.

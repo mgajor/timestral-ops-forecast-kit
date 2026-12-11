@@ -1,0 +1,23 @@
+# Exploratory protocol frozen before fetching daily observations or scoring.
+source_start: 2025-10-01
+source_end_exclusive: 2026-12-01
+holdout_start: 2026-10-16
+holdout_end_exclusive: 2026-12-01
+horizon_days: 7
+# At issuance (end of the day before lead 1), exclude the latest two completed days.
+reporting_lag_days: 2
+history_days: [56, 365]
+quantiles: [0.05, 0.10, 0.50, 0.80, 0.90, 0.95]
+checkpoint:
+  id: mistralai/Timestral-5M
+  revision: bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f
+  released: 2026-10-15
+history_lags: [0, 1, 6, 13]
+history_mean_days: 7
+booster:
+  max_iter: 80
+  max_leaf_nodes: 7
+  min_samples_leaf: 12
+  learning_rate: 0.06
+  random_state: 42
+threads: 2

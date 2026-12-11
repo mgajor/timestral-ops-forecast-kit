@@ -8,7 +8,7 @@ This demo runs Timestral-28M on CPU, forecasts tickets, chats, and calls togethe
 
 ![Synthetic support forecast with prediction intervals and release-day p80 compared with scheduled capacity and one extra shift](reports/m1-support-release.png)
 
-All data is synthetic. The chart is one modeled week, not evidence of accuracy or the causal effect of a release. The service compares an explicit ship-vs-delay plan in RevOps and withholds shift recommendations on dates flagged for human review.
+The Support and RevOps kit uses synthetic data. The chart is one modeled week, not evidence of accuracy or the causal effect of a release. The service compares an explicit ship-vs-delay plan in RevOps and withholds shift recommendations on dates flagged for human review.
 
 ## What the backtest found
 
@@ -42,6 +42,10 @@ Start the HTTP service with `uv run --locked uvicorn service.api:app --host 127.
 After setup, run `uv run --locked python -m eval.backtest` to regenerate the reference reports. The three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate.
 
 Run `uv run --locked python -m eval.staffing_study` to reproduce the [staffing replay](reports/staffing-study.md). Its [input CSVs and decisions](reports/staffing-data/) are separate from the M2 reference inputs.
+
+## Public-data follow-up: NYC 311
+
+The [NYC 311 transfer experiment](reports/nyc311-transfer.md) asks whether the small checkpoint still helps with real public-service demand. It compares Timestral 5M, seasonal naive, and boosted quantile regression on the same post-release holdout with eight weeks versus a year of history. The aggregate snapshot and scored predictions are included. This is separate from the synthetic Support and RevOps results, and does not measure staffing savings.
 
 ## Synthetic data
 
