@@ -1,0 +1,37 @@
+# Separate synthetic decision experiment. Do not change M2 inputs or scores.
+seeds: [67721, 72139]
+calibration_start: 2026-01-01
+holdout_start: 2026-06-01
+holdout_end: 2026-12-20
+context_days: 365
+horizon_days: 7
+score_leads: [1, 3, 7]
+planning_quantile: 0.80
+threads: 4
+min_residuals: 60
+routine_operator_buffer: 0.10
+operator_release_buffer: 0.30
+operator_major_rollout_buffer: 0.55
+uncovered_cost: 4
+idle_cost: 1
+major_rollouts:
+  # [start, days, workload multiplier]; announce 10 days ahead.
+  - [2026-07-14, 3, 1.25]
+  - [2026-09-08, 4, 1.30]
+  - [2026-12-01, 3, 1.35]
+surprises:
+  # [start, days, workload multiplier, first telemetry observation delay in days].
+  - [2026-06-22, 4, 1.45, 0]
+  - [2026-08-20, 3, 1.30, 1]
+  - [2026-10-14, 6, 1.65, 0]
+  - [2026-11-07, 3, 1.20, 3]
+alerts:
+  volume_ratio: 1.30
+  matching_weekdays: 4
+  min_weekdays: 3
+  queues_required: 2
+  telemetry_mean: 0.010
+  telemetry_noise: 0.009
+  telemetry_uplift: 0.030
+  telemetry_threshold: 0.033
+  telemetry_publish_hour: 12

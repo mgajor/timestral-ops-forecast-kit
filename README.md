@@ -30,6 +30,8 @@ The planning percentile, handling time, productive minutes, and scheduled staffi
 
 After the setup above, run `python -m eval.backtest` to regenerate the reference reports. On the first run, the three checkpoints need about 1 GB of cache space in total. Use `--output-dir` to keep a comparison run separate. See the [methodology](methodology.md) for what the scores measure and what they cannot establish.
 
+The [pre-M3 staffing study](reports/staffing-study.md) tests whether calibrating p80 saves staffing capacity and whether earlier telemetry improves escalation. Its [synthetic replay data and decisions](reports/staffing-data/) are separate from the M2 reference inputs. Reproduce with `python -m eval.staffing_study`.
+
 ## Synthetic data
 
 | File | Contents |

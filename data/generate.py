@@ -23,7 +23,7 @@ def _lag(values: np.ndarray, days: int) -> np.ndarray:
     return values[indices]
 
 
-def generate(config: dict, output_dir: Path) -> None:
+def generate(config: dict, output_dir: Path, *, extra_support_multiplier: np.ndarray | None = None) -> None:
     rng = np.random.default_rng(config["seed"])
     n = config["days"]
     t = np.arange(n)
@@ -59,6 +59,8 @@ def generate(config: dict, output_dir: Path) -> None:
         shock["support_multiplier"],
         1,
     )
+    if extra_support_multiplier is not None:
+        shock_multiplier *= extra_support_multiplier
     common = (
         calendar_shape * shock_multiplier
         * (1 + support_config["usage_sensitivity"] * _lag(usage_signal, support_config["usage_lag_days"])

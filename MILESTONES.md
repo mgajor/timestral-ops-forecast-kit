@@ -19,3 +19,11 @@ For each milestone, record the steps to reproduce it, link the resulting artifac
 4. Run `python -m unittest discover -s tests -p 'test_eval*.py' -v` to verify the calendar and residual cutoffs, shared masks, and score calculations. Set `HF_HUB_OFFLINE=1` after all checkpoints are cached; use `--output-dir` to write a comparison run without replacing the reference reports. First run needs about 1 GB of checkpoint downloads; none are committed.
 
 **Observed:** Over 29 origins, 5M led Support on 14-day WQL (0.100 vs. seasonal naive at 0.145), and 209M led RevOps (0.050 vs. 0.078). The nominal 90% intervals from all three checkpoints missed every scored Support channel-total observation during the single injected shock week. Removing known events worsened Support event-week WQL by only 0.0007, while some slices improved. Compare the [chart](reports/m2-backtest.png) and both reports before choosing a checkpoint or relying on a staffing threshold.
+
+### Before M3 — Staffing and incident replay
+
+1. Run `HF_HUB_OFFLINE=1 python -m eval.staffing_study` after caching the pinned 5M checkpoint (omit offline mode for the initial download). The [frozen protocol](eval/staffing_protocol.yaml) generates two new Support histories without overwriting M2 inputs or results.
+2. Read the [staffing study](reports/staffing-study.md), [structured scores](reports/staffing-study.json), and [replay CSVs](reports/staffing-data/). The CSVs expose workload and timestamped telemetry inputs, event calendars, matched staffing decisions, and noon/close review flags. Outcome labels are for scoring only.
+3. Run `python -m unittest discover -s tests -p 'test_staffing_study.py' -v` for residual cutoffs, alert timing, and shift rounding. The original Support, RevOps, and calendar exports still regenerate byte-for-byte against the M2 reference hashes.
+
+**Observed:** Routine p80 recalibration did not lower the example staffing cost at any tested lead. Adding timely telemetry produced earlier first reviews on four synthetic incident replays and caught one missed by calendar and volume alone; it raised routine review days from 3 to 5 of 354. Carry this distinction into M3: an alert changes who reviews the forecast, not how many shifts the system automatically adds. This is not a comparison with actual human plans.
