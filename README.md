@@ -43,9 +43,11 @@ After setup, run `uv run --locked python -m eval.backtest` to regenerate the ref
 
 Run `uv run --locked python -m eval.staffing_study` to reproduce the [staffing replay](reports/staffing-study.md). Its [input CSVs and decisions](reports/staffing-data/) are separate from the M2 reference inputs.
 
-## Public-data follow-up: NYC 311
+## Public-data follow-ups: NYC and Chicago 311
 
 The [NYC 311 transfer experiment](reports/nyc311-transfer.md) asks whether the small checkpoint still helps with real public-service demand. It compares Timestral 5M, seasonal naive, and boosted quantile regression on the same post-release holdout with eight weeks versus a year of history. The aggregate snapshot and scored predictions are included. This is separate from the synthetic Support and RevOps results, and does not measure staffing savings.
+
+The [NYC–Chicago replication](reports/311-replication.md) extends the comparison to 4, 8, and 12 weeks and a year. The short-history advantage replicated; the p80 planning threshold did not calibrate consistently across cities. The replication report includes the Chicago source terms, required disclaimer, and reproduction commands.
 
 ## Synthetic data
 

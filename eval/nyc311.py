@@ -60,7 +60,7 @@ def booster_examples(history: np.ndarray, weekdays: np.ndarray, offsets: np.ndar
                      ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Train rows are pseudo-origins whose targets resolved within the history slice."""
     length = len(history)
-    warmup = max(max(config["history_lags"]) + 1, config["history_mean_days"])
+    warmup = _booster_warmup(config)
     stops, lead = np.meshgrid(np.arange(warmup, length), offsets, indexing="ij")
     valid = stops + lead < length
     stops, lead = stops[valid], lead[valid]
@@ -70,6 +70,15 @@ def booster_examples(history: np.ndarray, weekdays: np.ndarray, offsets: np.ndar
     score = np.column_stack((_history_features(history, np.full(len(offsets), length), config),
                             calendar[length + offsets], offsets))
     return train, history[targets], score
+
+
+def booster_training_rows(history_days: int, offsets: np.ndarray, config: dict) -> int:
+    warmup = _booster_warmup(config)
+    return int(np.maximum(0, history_days - warmup - offsets).sum())
+
+
+def _booster_warmup(config: dict) -> int:
+    return max(max(config["history_lags"]) + 1, config["history_mean_days"])
 
 
 def boosted_quantiles(history: np.ndarray, weekdays: np.ndarray, offsets: np.ndarray, levels: tuple,
@@ -102,7 +111,8 @@ def snapshot(directory: Path, config: dict) -> tuple[list[date], np.ndarray, dic
 
 
 def predictions_for(model: TimestralForecaster, days: list[date], counts: np.ndarray,
-                    folds: list[Fold], config: dict) -> tuple[dict, np.ndarray, np.ndarray]:
+                    folds: list[Fold], config: dict, *, include_booster: bool = True
+                    ) -> tuple[dict, np.ndarray, np.ndarray]:
     horizon, lag = config["horizon_days"], config["reporting_lag_days"]
     levels = tuple(config["quantiles"])
     offsets = np.arange(lag, lag + horizon)
@@ -115,12 +125,11 @@ def predictions_for(model: TimestralForecaster, days: list[date], counts: np.nda
         calendar = np.eye(7, dtype=np.float32)[np.stack(calendars[i:i + 8])].transpose(0, 2, 1)
         forecast = model.forecast(histories[i:i + 8], prediction_length=lag + horizon, known_covariates=calendar)
         timestral.append(np.take(forecast.quantiles.cpu().numpy()[:, 0, lag:], level_idx, axis=-1))
-    predictions = {
-        METHODS[0]: np.stack([seasonal_quantiles(history, offsets, levels) for history in histories]),
-        METHODS[1]: np.stack([boosted_quantiles(history, weekdays, offsets, levels, config)
-                              for history, weekdays in zip(histories, calendars, strict=True)]),
-        METHODS[2]: np.concatenate(timestral),
-    }
+    predictions = {METHODS[0]: np.stack([seasonal_quantiles(history, offsets, levels) for history in histories])}
+    if include_booster:
+        predictions[METHODS[1]] = np.stack([boosted_quantiles(history, weekdays, offsets, levels, config)
+                                            for history, weekdays in zip(histories, calendars, strict=True)])
+    predictions[METHODS[2]] = np.concatenate(timestral)
     actual = np.stack([counts[fold.target] for fold in folds])
     dates = np.array([days[fold.target] for fold in folds], dtype="datetime64[D]")
     if any(array.shape != (*actual.shape, len(levels)) or not np.isfinite(array).all()

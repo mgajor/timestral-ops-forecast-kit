@@ -1,0 +1,14 @@
+{
+  "dataset": "Chicago 311 Service Requests",
+  "provider": "City of Chicago",
+  "catalog": "https://data.cityofchicago.org/d/v6vf-nfxy",
+  "reuse_policy": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+  "query_url": "https://data.cityofchicago.org/resource/v6vf-nfxy.json?%24select=date_trunc_ymd%28created_date%29+AS+day%2Ccount%28%2A%29+AS+requests&%24where=created_date+%3E%3D+%272025-10-01T00%3A00%3A00%27+AND+created_date+%3C+%272026-12-01T00%3A00%3A00%27&%24group=day&%24order=day&%24limit=426",
+  "retrieved_at_utc": "2026-12-14T06:24:09.659802+00:00",
+  "http_date": "Mon, 14 Dec 2026 06:24:09 GMT",
+  "aggregation": "Count dataset rows by calendar day of created_date, Chicago local time.",
+  "source_start": "2025-10-01",
+  "source_end_exclusive": "2026-12-01",
+  "days": 426,
+  "sha256": "f8c116108f86ee52b8bdaab97ef3d20e33c4c0b9289aa769bcfa2f56efd8ced2"
+}

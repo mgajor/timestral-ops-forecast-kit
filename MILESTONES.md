@@ -52,3 +52,10 @@ For each milestone, record the steps to reproduce it, link the resulting artifac
 2. Run `uv run --locked --group public-data python -m eval.nyc311` to compare the pinned 5M checkpoint, weekday naive, and boosted quantiles. See the [transfer report](reports/nyc311-transfer.md) for the matched holdout, publication-gap assumption, threshold tradeoffs, and verification commands.
 
 **Observed:** On this one post-release holdout, 5M led on quantile loss with 56 and 365 days of history, but its eight-week p80 threshold covered only 70% of forecasts. The scores measure public demand, not human parity or staffing savings.
+
+## Follow-up — Chicago 311 cold-start replication
+
+1. Use the frozen [Chicago aggregate snapshot and query](data/chicago311/snapshot.json) alongside the unchanged NYC snapshot.
+2. Run `uv run --locked --group public-data python -m eval.replication311` for the matched 4-, 8-, 12-, and 52-week comparisons. The [report](reports/311-replication.md) records the test criterion, all score slices, source terms, and limits.
+
+**Observed:** The short-history WQL edge replicated across both cities, but boosting led in Chicago with a year of history. At eight weeks, Timestral p80 covered 70.0% in NYC versus 89.6% in Chicago; treat the forecast as a first pass, not the threshold as a universal operating rule.

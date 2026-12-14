@@ -24,11 +24,11 @@ def read_protocol() -> dict:
     return yaml.safe_load(PROTOCOL.read_text(encoding="utf-8"))
 
 
-def snapshot_url(start: date, end: date) -> str:
+def snapshot_url(start: date, end: date, *, source: str = SOURCE) -> str:
     query = {"$select": "date_trunc_ymd(created_date) AS day,count(*) AS requests",
              "$where": f"created_date >= '{start}T00:00:00' AND created_date < '{end}T00:00:00'",
              "$group": "day", "$order": "day", "$limit": (end - start).days}
-    return f"{SOURCE}?{urlencode(query)}"
+    return f"{source}?{urlencode(query)}"
 
 
 def require_daily(days: list[date], start: date, end: date) -> None:
@@ -39,7 +39,14 @@ def require_daily(days: list[date], start: date, end: date) -> None:
 def fetch(output: Path) -> None:
     config = read_protocol()
     start, end = config["source_start"], config["source_end_exclusive"]
-    url = snapshot_url(start, end)
+    fetch_aggregates(output, start, end, source=SOURCE, catalog=CATALOG, terms=TERMS,
+                     dataset="NYC 311 Service Requests from 2020 to Present", provider="NYC Open Data / 311",
+                     aggregation="Count dataset rows by calendar day of created_date, NYC local time.")
+
+
+def fetch_aggregates(output: Path, start: date, end: date, *, source: str, catalog: str, terms: str,
+                     dataset: str, provider: str, aggregation: str) -> None:
+    url = snapshot_url(start, end, source=source)
     with urlopen(url, timeout=30) as response:
         payload = json.load(response)
         server_date = response.headers.get("Date")
@@ -51,10 +58,9 @@ def fetch(output: Path) -> None:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(FIELDS)
         writer.writerows(rows)
-    metadata = {"dataset": "NYC 311 Service Requests from 2020 to Present", "provider": "NYC Open Data / 311",
-                "catalog": CATALOG, "reuse_policy": TERMS, "query_url": url,
+    metadata = {"dataset": dataset, "provider": provider, "catalog": catalog, "reuse_policy": terms, "query_url": url,
                 "retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "http_date": server_date,
-                "aggregation": "Count dataset rows by calendar day of created_date, NYC local time.",
+                "aggregation": aggregation,
                 "source_start": str(start), "source_end_exclusive": str(end), "days": len(rows),
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     (output / "snapshot.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")

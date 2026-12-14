@@ -1,0 +1,8 @@
+# Overlay on nyc311_protocol.yaml; inherited model, baselines, dates and publication gap are unchanged.
+history_days: [28, 56, 84, 365]
+# A tree must be able to form at least two leaves under the inherited settings.
+booster_min_leaves: 2
+# Short-history claim requires lower WQL than both baselines at both lengths, in both cities.
+primary_history_days: [28, 56]
+# Also compare operational tradeoffs, not a dollar or staffing claim.
+shortfall_to_spare_ratio: 4
