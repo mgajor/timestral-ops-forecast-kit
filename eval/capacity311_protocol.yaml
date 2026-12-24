@@ -1,0 +1,14 @@
+# Exploratory design. The original Oct-Nov weekday pattern motivated the test.
+history_days: 56
+calibration_weeks: 13
+# Sunday evening issue with Friday as last observed day. Skip the unfinished week.
+primary: rolling
+# Fixed and rolling learn the mean signed error for each weekday, centered
+# across weekdays. Apply at half strength to limit sensitivity to outliers.
+strength: 0.5
+# Compare on common full weeks, then report all available and post-release separately.
+bootstrap_block_weeks: 4
+bootstrap_draws: 2000
+seed: 311
+# Exclude the initial Chicago volume transition and its calibration spillover.
+common_start: 2020-01-06

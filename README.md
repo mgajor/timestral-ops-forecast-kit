@@ -49,6 +49,8 @@ The [NYC 311 transfer experiment](reports/nyc311-transfer.md) asks whether the s
 
 The [NYC–Chicago replication](reports/311-replication.md) extends the comparison to 4, 8, and 12 weeks and a year. The short-history advantage replicated; the p80 planning threshold did not calibrate consistently across cities. The replication report includes the Chicago source terms, required disclaimer, and reproduction commands.
 
+The [third 311 experiment](reports/capacity311/) holds weekly capacity constant across 363 matched weeks. Rolling weekday adjustments reduced modeled shortfall by 4.64% in Chicago and 0.43% in NYC, with more weekend shortfalls in both cities. Most dates predate model release.
+
 ## Synthetic data
 
 | File | Contents |

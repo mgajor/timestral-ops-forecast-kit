@@ -1,0 +1,14 @@
+{
+  "dataset": "NYC 311 Service Requests (76ig-c548)",
+  "provider": "NYC Open Data / 311",
+  "catalog": "https://data.cityofnewyork.us/d/76ig-c548",
+  "reuse_policy": "https://cityofnewyork.github.io/opendatatsm/publicpolicies.html",
+  "query_url": "https://data.cityofnewyork.us/resource/76ig-c548.json?%24select=date_trunc_ymd%28created_date%29+AS+day%2Ccount%28%2A%29+AS+requests&%24where=created_date+%3E%3D+%272010-01-01T00%3A00%3A00%27+AND+created_date+%3C+%272020-01-01T00%3A00%3A00%27&%24group=day&%24order=day&%24limit=3652",
+  "retrieved_at_utc": "2026-12-24T23:25:57.782162+00:00",
+  "http_date": "Thu, 24 Dec 2026 23:25:57 GMT",
+  "aggregation": "Count rows by local created_date in NYC.",
+  "source_start": "2010-01-01",
+  "source_end_exclusive": "2020-01-01",
+  "days": 3652,
+  "sha256": "3ec4bd4fc3e8ccc6dc59ea9122b3abe3536934693d6b4b7fa2ce310cbd1fcb00"
+}
