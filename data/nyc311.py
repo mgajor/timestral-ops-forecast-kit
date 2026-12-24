@@ -45,9 +45,9 @@ def fetch(output: Path) -> None:
 
 
 def fetch_aggregates(output: Path, start: date, end: date, *, source: str, catalog: str, terms: str,
-                     dataset: str, provider: str, aggregation: str) -> None:
+                     dataset: str, provider: str, aggregation: str, timeout: int = 30) -> None:
     url = snapshot_url(start, end, source=source)
-    with urlopen(url, timeout=30) as response:
+    with urlopen(url, timeout=timeout) as response:
         payload = json.load(response)
         server_date = response.headers.get("Date")
     rows = [(datetime.fromisoformat(row["day"]).date(), int(row["requests"])) for row in payload]
